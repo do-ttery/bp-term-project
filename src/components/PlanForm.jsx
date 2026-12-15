@@ -38,24 +38,24 @@ export default function PlanForm({ initial = EMPTY, submitLabel = '추가', onSu
 
   return (
     <form className="plan-form" onSubmit={handleSubmit} noValidate>
-      <label>
+      <label className="f-title">
         제목
         <input value={values.title} onChange={set('title')} maxLength={TITLE_MAX + 10} placeholder="예: 자료구조 3장 복습" aria-invalid={!!fieldError('title')} />
         {fieldError('title') && <small className="field-error">{fieldError('title')}</small>}
       </label>
-      <label>
+      <label className="f-due">
         마감일
         <input type="date" value={values.dueDate} min={minDate} onChange={set('dueDate')} aria-invalid={!!fieldError('dueDate')} />
         {fieldError('dueDate') && <small className="field-error">{fieldError('dueDate')}</small>}
       </label>
-      <label className="wide">
-        메모 <span className="muted">({values.memo.length}/{MEMO_MAX})</span>
-        <textarea value={values.memo} onChange={set('memo')} rows={2} aria-invalid={!!fieldError('memo')} />
+      <label className="f-memo">
+        <span className="label-row">메모 (선택) <span className="muted counter">{values.memo.length}/{MEMO_MAX}</span></span>
+        <textarea value={values.memo} onChange={set('memo')} rows={2} placeholder="범위, 참고 자료 등" aria-invalid={!!fieldError('memo')} />
         {fieldError('memo') && <small className="field-error">{fieldError('memo')}</small>}
       </label>
-      {error && !error.fields && <Alert>{error.message}</Alert>}
-      <div className="row wide">
-        <button type="submit" disabled={submitting}>{submitting ? '저장 중…' : submitLabel}</button>
+      {error && !error.fields && <div className="f-alert"><Alert>{error.message}</Alert></div>}
+      <div className="f-actions">
+        <button type="submit" disabled={submitting}>{submitting ? '저장 중…' : submitLabel === '추가' ? '＋ 추가' : submitLabel}</button>
         {onCancel && <button type="button" className="btn-secondary" onClick={onCancel} disabled={submitting}>취소</button>}
       </div>
     </form>
