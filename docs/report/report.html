@@ -1,0 +1,1115 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<title>초급프로젝트 Term Project 보고서 - 학습 계획 관리 (202219382 문도경)</title>
+<style>
+  @page { size: A4; margin: 17mm 16mm 18mm; @bottom-center { content: counter(page); font-size: 9pt; color: #666; } }
+  @page :first { @bottom-center { content: none; } }
+  :root { --ink: #1b1e26; --sub: #555b68; --line: #d9dce3; --soft: #f4f5f8; --accent: #4a4ac4; --accent-soft: #eeeefb; --ok: #1f7a4c; --no: #c93338; }
+  * { box-sizing: border-box; }
+  html { font-family: 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif; font-size: 9.9pt; line-height: 1.56; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0; }
+  h1 { font-size: 17pt; margin: 0 0 4mm; padding-bottom: 2.5mm; border-bottom: 2px solid var(--accent); break-before: page; letter-spacing: -.01em; }
+  h2 { font-size: 12.5pt; margin: 6mm 0 2.2mm; break-after: avoid; letter-spacing: -.01em; }
+  h3 { font-size: 10.4pt; margin: 3.6mm 0 1.3mm; break-after: avoid; color: var(--accent); }
+  p { margin: 0 0 2.6mm; }
+  ul, ol { margin: 0 0 2.6mm; padding-left: 5.5mm; }
+  li { margin-bottom: .8mm; }
+  a { color: var(--accent); text-decoration: none; }
+  code { font-family: Menlo, Consolas, 'Apple SD Gothic Neo', monospace; font-size: .88em; background: var(--soft); padding: .2mm 1.1mm; border-radius: 1mm; }
+  pre { font-family: Menlo, Consolas, 'Apple SD Gothic Neo', monospace; font-size: 7.7pt; line-height: 1.48; background: #f7f8fa; border: 1px solid var(--line); border-radius: 1.5mm; padding: 2.5mm 3mm; margin: 0 0 2.6mm; white-space: pre-wrap; word-break: break-all; break-inside: avoid; }
+  pre code { background: none; padding: 0; font-size: inherit; }
+  table { width: 100%; border-collapse: collapse; margin: 0 0 3.2mm; font-size: 9pt; line-height: 1.45; }
+  th, td { border: 1px solid var(--line); padding: 1.15mm 2mm; text-align: left; vertical-align: top; }
+  th { background: var(--soft); font-weight: 700; white-space: nowrap; }
+  tr { break-inside: avoid; }
+  .center { text-align: center; }
+  .nowrap { white-space: nowrap; }
+  .ok { color: var(--ok); font-weight: 700; }
+  .no { color: var(--no); font-weight: 700; }
+  .muted { color: var(--sub); }
+  .small { font-size: 8.8pt; }
+  .note { background: var(--accent-soft); border-left: 3px solid var(--accent); padding: 2.2mm 3mm; margin: 0 0 3mm; border-radius: 0 1.5mm 1.5mm 0; break-inside: avoid; }
+  .note p:last-child { margin-bottom: 0; }
+  figure { margin: 0 0 3.2mm; break-inside: avoid; text-align: center; }
+  figure img { max-width: 100%; border-radius: 1.5mm; }
+  figcaption { font-size: 8.6pt; color: var(--sub); margin-top: 1mm; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm; break-inside: avoid; }
+  .two pre { margin-bottom: 0; font-size: 7.3pt; }
+  .two .cap { font-size: 8.6pt; font-weight: 700; margin-bottom: 1mm; }
+  .cap.before { color: var(--no); } .cap.after { color: var(--ok); }
+  .ba { margin-bottom: 3mm; }
+
+  /* 표지 */
+  .cover { height: 250mm; display: flex; flex-direction: column; justify-content: space-between; }
+  .cover-top { margin-top: 38mm; }
+  .cover .kicker { color: var(--accent); font-weight: 700; letter-spacing: .04em; font-size: 11pt; }
+  .cover .title { font-size: 33pt; font-weight: 800; letter-spacing: -.03em; line-height: 1.25; margin: 5mm 0 4mm; }
+  .cover .subtitle { font-size: 12.5pt; color: var(--sub); }
+  .cover .bar { width: 22mm; height: 1.6mm; background: var(--accent); margin: 9mm 0; border-radius: 1mm; }
+  .cover table { width: auto; font-size: 10.5pt; }
+  .cover th, .cover td { border: none; padding: 1.2mm 6mm 1.2mm 0; background: none; }
+  .cover th { color: var(--sub); font-weight: 600; }
+
+  /* 목차 */
+  .toc { break-before: page; }
+  .toc h1 { break-before: auto; }
+  .toc ol { list-style: none; padding: 0; }
+  .toc > ol > li { font-weight: 700; margin: 3mm 0 1mm; font-size: 10.8pt; }
+  .toc ol ol { padding-left: 6mm; }
+  .toc ol ol li { font-weight: 400; font-size: 9.8pt; color: var(--sub); margin: .6mm 0; }
+
+  /* 다이어그램 */
+  .dia { border: 1px solid var(--line); border-radius: 2mm; padding: 3mm; margin: 0 0 3mm; background: #fff; break-inside: avoid; }
+  .dia-title { font-size: 8.4pt; font-weight: 700; color: var(--sub); margin-bottom: 2mm; }
+  .flow { display: flex; align-items: stretch; justify-content: center; gap: 1.5mm; flex-wrap: nowrap; }
+  .box { border: 1.2px solid #b9bdc9; border-radius: 1.8mm; padding: 1.6mm 2.6mm; font-size: 8.5pt; line-height: 1.4; text-align: center; background: #fff; display: flex; flex-direction: column; justify-content: center; min-width: 22mm; }
+  .box b { display: block; font-size: 8.9pt; }
+  .box span { color: var(--sub); font-size: 7.8pt; }
+  .box.hl { border-color: var(--accent); background: var(--accent-soft); }
+  .box.ext { border-style: dashed; background: #fafafa; }
+  .arrow { align-self: center; color: #7b8090; font-size: 8pt; text-align: center; line-height: 1.25; white-space: nowrap; }
+  .arrow i { display: block; font-style: normal; font-size: 12pt; line-height: 1; }
+  .col { display: flex; flex-direction: column; gap: 1.5mm; justify-content: center; }
+  .layers { display: flex; flex-direction: column; gap: 1.2mm; }
+  .layer { display: grid; grid-template-columns: 30mm 1fr; border: 1.2px solid #b9bdc9; border-radius: 1.8mm; overflow: hidden; font-size: 8.6pt; }
+  .layer > div { padding: 1.5mm 2.5mm; }
+  .layer .name { background: var(--soft); font-weight: 700; border-right: 1px solid var(--line); }
+  .layer.hl .name { background: var(--accent-soft); color: var(--accent); }
+  .down { text-align: center; color: #7b8090; font-size: 8pt; line-height: 1; }
+  .pattern { border-top: 1.5px solid var(--line); margin-top: 7mm; padding-top: 5mm; }
+  .pattern.first { border-top: none; margin-top: 0; padding-top: 0; break-before: page; }
+  .pattern h2 { margin-top: 0; font-size: 13.5pt; }
+  .pattern h2 small { font-size: 9pt; font-weight: 500; color: var(--sub); margin-left: 2mm; }
+  .tag { display: inline-block; font-size: 8pt; font-weight: 700; padding: .3mm 2mm; border-radius: 3mm; background: var(--accent-soft); color: var(--accent); margin-left: 1.5mm; vertical-align: 1px; }
+</style>
+</head>
+<body>
+
+<!-- ============ 표지 ============ -->
+<section class="cover">
+  <div class="cover-top">
+    <div class="kicker">2026학년도 2학기 초급프로젝트 · TERM PROJECT 보고서</div>
+    <div class="title">학습 계획 관리</div>
+    <div class="subtitle">React와 Firebase로 만든 학습 계획·달성률 관리 웹 서비스</div>
+    <div class="bar"></div>
+    <table>
+      <tr><th>과목</th><td>초급프로젝트 (2분반)</td></tr>
+      <tr><th>학번</th><td>202219382</td></tr>
+      <tr><th>이름</th><td>문도경</td></tr>
+      <tr><th>제출일</th><td>2026년 12월 15일</td></tr>
+    </table>
+  </div>
+  <table>
+    <tr><th>GitHub</th><td><a href="https://github.com/do-ttery/bp-term-project">https://github.com/do-ttery/bp-term-project</a></td></tr>
+    <tr><th>배포 주소 (JCloud)</th><td><a href="http://s.jedutools.io:23043">http://s.jedutools.io:23043</a></td></tr>
+    <tr><th>사용 기술</th><td>React 19 · Vite 8 · React Router 7 · Firebase Authentication · Cloud Firestore · nginx</td></tr>
+  </table>
+</section>
+
+<!-- ============ 목차 ============ -->
+<section class="toc">
+  <h1>목차</h1>
+  <ol>
+    <li>1. 서비스 소개
+      <ol><li>1.1 만든 이유 · 1.2 주요 기능 · 1.3 서비스 규칙 · 1.4 사용 기술</li></ol></li>
+    <li>2. 화면·데이터 설계
+      <ol><li>2.1 화면 구성과 흐름 · 2.2 화면 · 2.3 상태 전이 · 2.4 데이터 구조 · 2.5 계층 구조</li></ol></li>
+    <li>3. 디자인 패턴 (9종)
+      <ol><li>Singleton · Factory · State · Strategy · Adapter · Repository · Facade · Observer · Proxy</li>
+      <li>패턴마다: 해결한 문제 → 선택 이유 → 구조 → 코드 위치 → 적용 전·후 → 검증</li></ol></li>
+    <li>4. 검증 결과
+      <ol><li>4.1 요약 · 4.2 자동 테스트 · 4.3 화면 동작 검증 · 4.4 권한(Security Rules) 검증</li>
+      <li>4.5 배포 환경 검증 · 4.6 GitHub Actions · 4.7 발견한 문제와 해결 · 4.8 해결하지 못한 항목</li></ol></li>
+    <li>5. 개발 과정·기여
+      <ol><li>5.1 진행 순서 · 5.2 GitHub 작업 기록 · 5.3 기여 · 5.4 AI 사용 내역</li></ol></li>
+  </ol>
+  <div class="note" style="margin-top:8mm">
+    <p><b>이 보고서를 읽는 방법</b> — 본문에 나오는 파일 경로(<code>src/...</code>)는 모두 GitHub 저장소 기준이다.
+    검증 번호(V01, R08b, D06 등)는 저장소의 <code>docs/verification.md</code>와 <code>docs/rules-verification-result.md</code>에 있는 기록 번호와 같다.
+    캡처 원본은 <code>docs/screenshots/</code>에 있다.</p>
+  </div>
+</section>
+
+<!-- ============ 1. 서비스 소개 ============ -->
+<h1>1. 서비스 소개</h1>
+
+<h2>1.1 만든 이유</h2>
+<p>학기 중에는 과목마다 복습·과제·시험 준비가 겹친다. 할 일을 메모장에 적어 두면 <b>무엇이 언제까지인지</b>와 <b>지금까지 얼마나 했는지</b>가 한눈에 보이지 않는다.
+<b>학습 계획 관리</b>는 공부할 내용을 계획으로 등록하고, 마감일과 진행 상태를 함께 관리하는 웹 서비스다. 로그인한 사용자는 자신의 계획만 볼 수 있고,
+달성률과 마감까지 남은 날(D-day)로 진행 상황을 확인한다.</p>
+
+<h2>1.2 주요 기능</h2>
+<table>
+  <tr><th>기능</th><th>내용</th></tr>
+  <tr><td class="nowrap">회원가입 · 로그인 · 로그아웃</td><td>Firebase Authentication(이메일·비밀번호). 로그인하지 않으면 계획 화면에 들어갈 수 없다.</td></tr>
+  <tr><td>계획 등록 · 수정 · 삭제</td><td>제목(1~50자), 마감일(필수), 메모(선택, 200자 이하). 항목 자리에서 바로 수정하고, 삭제는 확인창을 거친다.</td></tr>
+  <tr><td>상태 변경</td><td>할 일 → 진행 중 → 완료. 완료한 계획은 '다시 진행'으로만 되돌린다.</td></tr>
+  <tr><td>달성 현황</td><td>달성률(완료 수 ÷ 전체 수), 상태별 개수, 기한이 지난 계획 수</td></tr>
+  <tr><td>목록 보기</td><td>상태별 필터, 정렬 4가지(마감일 · 상태 · 제목 · 최근 등록), D-day 표시</td></tr>
+  <tr><td>실시간 반영</td><td>Firestore 구독(<code>onSnapshot</code>)으로 저장 즉시 목록이 바뀌고, 새로고침해도 데이터가 남는다.</td></tr>
+</table>
+
+<h2>1.3 서비스 규칙</h2>
+<p>단순한 저장·조회에 그치지 않도록 서비스 규칙을 정했다. 규칙마다 <b>어디에서 검사하는지</b>를 구분했다.
+화면 쪽 검사는 사용자에게 이유를 알려주기 위한 것이고, Security Rules 검사는 화면을 거치지 않은 요청까지 막기 위한 것이다.</p>
+<table>
+  <tr><th>#</th><th>규칙</th><th>화면 쪽 검사 (도메인·서비스)</th><th>서버 쪽 검사 (Security Rules)</th></tr>
+  <tr><td>1</td><td>본인의 계획만 읽고 쓸 수 있다</td><td><code>where('ownerId','==',uid)</code>로 조회</td><td class="ok">검사함 (<code>isOwner</code>)</td></tr>
+  <tr><td>2</td><td>완료한 계획은 수정할 수 없다 ('다시 진행'만 가능)</td><td><code>DoneState.canEdit()</code>, <code>Plan.edit()</code></td><td class="ok">검사함 (<code>diff()</code>)</td></tr>
+  <tr><td>3</td><td>새 계획은 '할 일' 상태로 시작한다</td><td><code>PlanFactory.createNew()</code></td><td class="ok">검사함 (<code>status == 'todo'</code>)</td></tr>
+  <tr><td>4</td><td>제목 1~50자, 메모 200자 이하, 정해진 필드만</td><td><code>validatePlanInput()</code></td><td class="ok">검사함 (길이 · <code>hasOnly</code>)</td></tr>
+  <tr><td>5</td><td>미완료 계획끼리는 제목이 겹칠 수 없다</td><td><code>PlanService.assertNoDuplicate()</code></td><td class="no">검사하지 않음 (4.8 참고)</td></tr>
+  <tr><td>6</td><td>마감일은 오늘 이후여야 한다</td><td><code>validatePlanInput()</code></td><td class="no">날짜 형식만 검사 (4.8 참고)</td></tr>
+</table>
+
+<h2>1.4 사용 기술</h2>
+<table>
+  <tr><th>구분</th><th>기술</th><th>용도</th></tr>
+  <tr><td>화면</td><td>React 19, React Router 7, Vite 8</td><td>화면 구성, 주소별 화면 전환, 개발 서버와 빌드</td></tr>
+  <tr><td class="nowrap">인증 · 데이터</td><td>Firebase Authentication, Firestore, Security Rules</td><td>로그인, 계획 저장·실시간 구독, 서버 쪽 권한 검사</td></tr>
+  <tr><td class="nowrap">테스트 · 자동화</td><td>vitest, oxlint, GitHub Actions</td><td>단위 테스트 35개, 정적 검사, push·PR마다 자동 실행</td></tr>
+  <tr><td>배포</td><td>JCloud (Ubuntu 24.04), nginx</td><td>빌드 결과를 정적 파일로 제공</td></tr>
+</table>
+
+<!-- ============ 2. 화면·데이터 설계 ============ -->
+<h1>2. 화면·데이터 설계</h1>
+
+<h2>2.1 화면 구성과 흐름</h2>
+<p>화면은 3개다. 주소마다 들어올 수 있는 조건이 다르고, 그 조건은 라우트 앞에 둔 <code>GuestRoute</code>와 <code>ProtectedRoute</code>가 확인한다.</p>
+<table>
+  <tr><th>주소</th><th>화면</th><th>들어올 수 있는 조건</th><th>조건에 맞지 않으면</th></tr>
+  <tr><td><code>/login</code></td><td>로그인 · 회원가입</td><td>로그인하지 않은 상태</td><td><code>/</code>로 이동</td></tr>
+  <tr><td><code>/</code></td><td>계획 목록 (메인)</td><td>로그인한 상태</td><td><code>/login</code>으로 이동</td></tr>
+  <tr><td>그 외</td><td>안내 화면</td><td>없음</td><td>"페이지를 찾을 수 없습니다" 표시</td></tr>
+</table>
+<div class="dia">
+  <div class="dia-title">화면 흐름</div>
+  <div class="flow">
+    <div class="box"><b>접속</b><span>주소 입력</span></div>
+    <div class="arrow"><i>→</i></div>
+    <div class="box hl"><b>로그인 상태 확인</b><span>ProtectedRoute<br>GuestRoute</span></div>
+    <div class="arrow">로그인 안 함<i>→</i></div>
+    <div class="box"><b>/login</b><span>로그인 · 회원가입</span></div>
+    <div class="arrow">성공<i>→</i></div>
+    <div class="box"><b>/ (메인)</b><span>달성 현황 · 등록 · 목록</span></div>
+    <div class="arrow">로그아웃<i>→</i></div>
+    <div class="box"><b>/login</b></div>
+  </div>
+  <p class="small muted" style="margin:2mm 0 0;text-align:center">이미 로그인한 상태로 접속하면 로그인 화면을 거치지 않고 바로 메인으로 간다.</p>
+</div>
+
+<h2>2.2 화면</h2>
+<figure>
+  <img src="img/U01_ui_login.jpg" alt="로그인 화면" style="width:78%" />
+  <figcaption>그림 1. 로그인 화면 (배포 주소). 왼쪽은 서비스 소개, 오른쪽은 로그인 폼이다. '회원가입'을 누르면 같은 자리에서 가입 폼으로 바뀐다.</figcaption>
+</figure>
+<figure>
+  <img src="img/U02_ui_main.jpg" alt="메인 화면" style="width:88%" />
+  <figcaption>그림 2. 메인 화면 (배포 주소). 계획 3개 중 1개를 완료한 상태다.</figcaption>
+</figure>
+<table>
+  <tr><th>영역</th><th>내용</th></tr>
+  <tr><td class="nowrap">인사말</td><td>오늘 날짜, 진행 중인 계획 수. 오늘 마감인 계획이 있으면 빨간 글씨로 알린다.</td></tr>
+  <tr><td class="nowrap">달성 현황</td><td>원형 그래프로 달성률을 보여주고, 상태별 개수와 기한이 지난 계획 수를 카드 4개로 보여준다.</td></tr>
+  <tr><td class="nowrap">새 계획</td><td>제목, 마감일, 메모를 입력한다. 잘못된 입력은 해당 칸 아래에 빨간 글씨로 이유를 표시하고 저장하지 않는다.</td></tr>
+  <tr><td class="nowrap">내 계획</td><td>상태 탭(개수 표시)으로 거르고 정렬 기준을 고른다. 항목마다 상태 표시(빈 원 · 반원 · 체크), 상태 배지, D-day가 보인다.
+  버튼은 현재 상태에서 가능한 동작만 나온다. 완료한 항목은 취소선이 그어지고 '수정' 버튼이 비활성화된다.</td></tr>
+  <tr><td class="nowrap">알림</td><td>성공 안내는 오른쪽 아래에 3초 동안 표시된다. 오류는 놓치지 않도록 입력한 자리에 남는다.</td></tr>
+</table>
+
+<h2>2.3 상태 전이</h2>
+<p>계획은 세 가지 상태 중 하나다. 상태마다 갈 수 있는 다음 상태가 정해져 있고, 완료 상태에서는 내용을 수정할 수 없다. 이 규칙은 3장의 State 패턴으로 구현했다.</p>
+<div class="dia">
+  <div class="dia-title">상태 전이도</div>
+  <svg viewBox="0 0 640 150" width="100%" style="max-height:42mm" xmlns="http://www.w3.org/2000/svg" font-family="Apple SD Gothic Neo, sans-serif">
+    <defs><marker id="ah" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#5b6170"/></marker></defs>
+    <g fill="none" stroke="#5b6170" stroke-width="1.4" marker-end="url(#ah)">
+      <path d="M150,62 L262,62"/><path d="M262,88 L150,88"/>
+      <path d="M378,62 L490,62"/><path d="M490,88 L378,88"/>
+      <path d="M100,48 C180,-8 460,-8 540,48"/>
+    </g>
+    <g font-size="11" fill="#5b6170" text-anchor="middle">
+      <text x="206" y="55">진행 시작</text><text x="206" y="104">할 일로</text>
+      <text x="434" y="55">완료</text><text x="434" y="104">다시 진행</text>
+      <text x="320" y="20">완료</text>
+    </g>
+    <g stroke-width="1.6">
+      <rect x="50" y="50" width="100" height="50" rx="10" fill="#f0f1f4" stroke="#8b91a0"/>
+      <rect x="262" y="50" width="116" height="50" rx="10" fill="#fdf1e1" stroke="#e5932b"/>
+      <rect x="490" y="50" width="100" height="50" rx="10" fill="#e4f5ec" stroke="#2fa66a"/>
+    </g>
+    <g font-size="13" font-weight="700" text-anchor="middle" fill="#1b1e26">
+      <text x="100" y="72">할 일</text><text x="320" y="72">진행 중</text><text x="540" y="72">완료</text>
+    </g>
+    <g font-size="9.5" text-anchor="middle" fill="#5b6170">
+      <text x="100" y="88">todo · 수정 가능</text><text x="320" y="88">in_progress · 수정 가능</text><text x="540" y="88">done · 수정 불가</text>
+    </g>
+    <text x="320" y="138" font-size="10.5" text-anchor="middle" fill="#5b6170">새 계획은 항상 '할 일'에서 시작한다. 완료 → 할 일로 바로 가는 길은 없다.</text>
+  </svg>
+</div>
+
+<h2>2.4 데이터 구조</h2>
+<p>Firestore 컬렉션은 <code>plans</code> 하나다. 문서 1개가 계획 1개이고, <code>ownerId</code>에 작성자의 uid를 넣는다.
+사용자별 하위 컬렉션 대신 이 구조를 고른 이유는 <b>"문서의 ownerId가 요청자의 uid와 같은가"</b> 한 가지 조건으로 읽기·쓰기 권한을 모두 표현할 수 있어서다.</p>
+<table>
+  <tr><th>필드</th><th>타입</th><th>설명</th><th>Security Rules 검사</th></tr>
+  <tr><td><code>ownerId</code></td><td>string</td><td>작성자 uid</td><td>요청자 uid와 같아야 함, 수정 불가</td></tr>
+  <tr><td><code>title</code></td><td>string</td><td>제목</td><td>공백 제외 1자 이상, 50자 이하</td></tr>
+  <tr><td><code>memo</code></td><td>string</td><td>메모</td><td>200자 이하</td></tr>
+  <tr><td><code>status</code></td><td>string</td><td><code>todo</code> / <code>in_progress</code> / <code>done</code></td><td>세 값 중 하나, 생성 시 <code>todo</code></td></tr>
+  <tr><td><code>dueDate</code></td><td>string</td><td>마감일 <code>YYYY-MM-DD</code></td><td>형식 검사</td></tr>
+  <tr><td><code>createdAt</code></td><td>timestamp</td><td>등록 시각 (서버 시간)</td><td>수정 불가</td></tr>
+  <tr><td><code>updatedAt</code></td><td>timestamp</td><td>마지막 수정 시각 (서버 시간)</td><td>-</td></tr>
+  <tr><td><code>completedAt</code></td><td>timestamp / null</td><td>완료 시각. 완료가 아니면 null</td><td>-</td></tr>
+</table>
+<p class="small muted">마감일을 문자열로 둔 이유: <code>'2026-12-15' &lt; '2026-12-17'</code>처럼 문자열 비교만으로 날짜 순서를 판단할 수 있고, 시간대에 따라 날짜가 하루 밀리는 문제가 없다.</p>
+
+<h2>2.5 계층 구조</h2>
+<p>코드를 역할별 계층으로 나눴다. 위 계층은 아래 계층만 호출한다. <b>화면은 Firebase를 직접 부르지 않고</b> 서비스만 호출하며, 도메인 계층은 Firebase와 React를 전혀 모른다.
+실제로 <code>firebase</code>를 import하는 파일은 전체 소스 중 4개뿐이다(<code>lib/firebase.js</code>, <code>data/</code> 2개, <code>services/AuthService.js</code>).</p>
+<div class="dia">
+  <div class="dia-title">계층 구조와 적용한 패턴</div>
+  <div class="layers">
+    <div class="layer"><div class="name">화면</div><div><code>pages/</code> <code>components/</code> — 입력을 받고 결과를 보여준다. 서비스 메서드만 호출한다.</div></div>
+    <div class="down">▼</div>
+    <div class="layer hl"><div class="name">라우트 · 구독</div><div><code>routes/</code> <b>Proxy</b> — 로그인 확인 &nbsp;|&nbsp; <code>context/</code> <code>hooks/</code> <b>Observer</b> — 로그인 상태·목록 구독</div></div>
+    <div class="down">▼</div>
+    <div class="layer hl"><div class="name">서비스</div><div><code>services/</code> <b>Facade</b> — 입력 검사 → 규칙 검사 → 저장 → 오류 변환을 한 메서드로 묶는다.</div></div>
+    <div class="down">▼</div>
+    <div class="layer hl"><div class="name">도메인</div><div><code>domain/</code> <b>State · Strategy · Factory</b> — 상태 규칙, 정렬, 계획·오류 생성, 입력 검사, 달성률. 순수 자바스크립트.</div></div>
+    <div class="layer hl"><div class="name">데이터</div><div><code>data/</code> <b>Repository · Adapter</b> — Firestore 읽기·쓰기, 문서 ↔ 도메인 객체 변환</div></div>
+    <div class="down">▼</div>
+    <div class="layer hl"><div class="name">Firebase 연결</div><div><code>lib/firebase.js</code> <b>Singleton</b> — 앱·Auth·Firestore 인스턴스를 하나만 만든다.</div></div>
+  </div>
+</div>
+
+<!-- ============ 3. 디자인 패턴 ============ -->
+<h1>3. 디자인 패턴 (9종)</h1>
+<p>요구 조건(8종 이상)에 맞춰 9종을 적용했다. 패턴을 먼저 정하고 끼워 맞추지 않고, 구현하면서 생기는 문제마다 맞는 패턴을 골랐다.
+아래 표는 전체 요약이고, 이어지는 쪽에서 패턴마다 <b>해결한 문제 → 선택 이유 → 구조 → 코드 위치 → 적용 전·후 → 검증</b> 순서로 설명한다.</p>
+<table>
+  <tr><th>#</th><th>패턴</th><th>분류</th><th>코드 위치</th><th>해결한 문제</th></tr>
+  <tr><td>1</td><td>Singleton</td><td>생성</td><td><code>src/lib/firebase.js</code></td><td>Firebase 인스턴스가 여러 번 만들어지는 문제</td></tr>
+  <tr><td>2</td><td>Factory</td><td>생성</td><td><code>src/domain/Plan.js</code>, <code>errors.js</code></td><td>계획 생성 규칙과 오류 메시지 변환이 곳곳에 흩어지는 문제</td></tr>
+  <tr><td>3</td><td>State</td><td>행위</td><td><code>src/domain/planStates.js</code></td><td>상태별 허용 동작을 if 문으로 여러 곳에서 판단하는 문제</td></tr>
+  <tr><td>4</td><td>Strategy</td><td>행위</td><td><code>src/domain/sortStrategies.js</code></td><td>정렬 기준이 늘 때마다 화면 코드를 고쳐야 하는 문제</td></tr>
+  <tr><td>5</td><td>Adapter</td><td>구조</td><td><code>src/data/planAdapter.js</code></td><td>Firestore 문서 형식과 앱 내부 형식이 다른 문제</td></tr>
+  <tr><td>6</td><td>Repository</td><td>구조</td><td><code>src/data/*Repository.js</code></td><td>서비스 규칙을 테스트하려면 실제 DB가 필요한 문제</td></tr>
+  <tr><td>7</td><td>Facade</td><td>구조</td><td><code>src/services/PlanService.js</code>, <code>AuthService.js</code></td><td>화면이 검사·규칙·저장 순서를 모두 알아야 하는 문제</td></tr>
+  <tr><td>8</td><td>Observer</td><td>행위</td><td><code>src/context/AppProviders.jsx</code>, <code>src/hooks/usePlans.js</code></td><td>데이터가 바뀔 때마다 화면을 직접 갱신해야 하는 문제</td></tr>
+  <tr><td>9</td><td>Proxy</td><td>구조</td><td><code>src/routes/ProtectedRoute.jsx</code></td><td>화면마다 로그인 확인 코드를 넣어야 하는 문제</td></tr>
+</table>
+<div class="note"><p><b>'적용 전' 코드에 대해</b> — 각 패턴의 '적용 전' 코드는 패턴 없이 작성했다면 어떤 모습이었을지를 보여주려고 만든 비교용 예시다. 실제 저장소에는 '적용 후' 코드만 있다.</p></div>
+
+<!-- 1 Singleton -->
+<section class="pattern first">
+<h2>3.1 Singleton <span class="tag">생성 패턴</span><small>src/lib/firebase.js</small></h2>
+<h3>해결한 문제</h3>
+<p>Firebase 앱은 한 번만 초기화해야 한다. 로그인 서비스와 데이터 저장소가 각자 <code>initializeApp()</code>을 부르면 설정이 여러 파일에 흩어지고,
+서로 다른 인스턴스를 쓰게 되어 로그인 상태와 데이터 연결이 어긋날 수 있다.</p>
+<h3>선택 이유</h3>
+<p>앱 전체에 딱 하나만 있어야 하는 대상이므로 Singleton이 맞다. 모듈을 불러올 때 바로 만들지 않고 <code>getFirebase()</code>를 처음 부를 때 만들도록 했다.
+그래야 환경변수가 없을 때 빈 화면이 되지 않고, 무엇이 빠졌는지 알려주는 안내를 화면에 띄울 수 있다.</p>
+<h3>구조</h3>
+<div class="dia"><div class="flow">
+  <div class="col"><div class="box"><b>AuthService</b></div><div class="box"><b>FirestorePlanRepository</b></div></div>
+  <div class="arrow">주입<i>←</i></div>
+  <div class="box"><b>container.js</b><span>createServices()</span></div>
+  <div class="arrow">getFirebase()<i>→</i></div>
+  <div class="box hl"><b>firebase.js</b><span>instance가 없으면 만들고,<br>있으면 그대로 돌려준다</span></div>
+  <div class="arrow"><i>→</i></div>
+  <div class="box ext"><b>{ app, auth, db }</b><span>앱 전체에 1개 · 변경 불가</span></div>
+</div></div>
+<h3>핵심 코드</h3>
+<pre><code>let instance = null
+
+export function getFirebase() {
+  if (!instance) {
+    if (!config.apiKey || !config.projectId) {
+      throw new Error(
+        'Firebase 설정이 없습니다. .env.local에 VITE_FIREBASE_* 값을 넣으세요(.env.example 참고).')
+    }
+    const app = getApps()[0] ?? initializeApp(config)
+    instance = Object.freeze({ app, auth: getAuth(app), db: getFirestore(app) })
+  }
+  return instance
+}</code></pre>
+<h3>적용 전 · 후</h3>
+<div class="two ba">
+  <div><div class="cap before">적용 전 — 쓰는 곳마다 초기화</div><pre><code>// AuthService.js
+const app = initializeApp(config)
+const auth = getAuth(app)
+
+// PlanRepository.js
+const app = initializeApp(config)  // 또 초기화
+const db = getFirestore(app)</code></pre></div>
+  <div><div class="cap after">적용 후 — 한 곳에서 만들어 나눠 준다</div><pre><code>// container.js (getFirebase를 부르는 유일한 곳)
+const { auth, db } = getFirebase()
+return {
+  authService: new AuthService(auth),
+  planService: new PlanService(
+    new FirestorePlanRepository(db)),
+}</code></pre></div>
+</div>
+<h3>검증</h3>
+<ul>
+  <li>소스 전체에서 <code>getFirebase()</code>를 호출하는 곳은 <code>src/services/container.js</code> 한 줄뿐이고, <code>initializeApp</code>은 <code>firebase.js</code>에만 있다.</li>
+  <li>환경변수 없이 실행하면 <code>AppProviders</code>가 오류를 받아 "Firebase 설정이 없습니다…" 안내를 화면에 표시한다.</li>
+  <li>로그인한 뒤 같은 인스턴스로 Firestore를 읽기 때문에 본인 데이터가 조회된다(V06, V12, D02).</li>
+</ul>
+</section>
+
+<!-- 2 Factory -->
+<section class="pattern">
+<h2>3.2 Factory <span class="tag">생성 패턴</span><small>src/domain/Plan.js · src/domain/errors.js</small></h2>
+<h3>해결한 문제</h3>
+<ul>
+  <li><b>계획 생성</b>: 새 계획은 "상태는 할 일, 제목 앞뒤 공백 제거, 소유자 지정"을 항상 지켜야 한다. 만드는 곳마다 객체를 직접 조립하면 하나를 빠뜨리기 쉽다.</li>
+  <li><b>오류 생성</b>: Firebase는 <code>auth/invalid-credential</code> 같은 코드로 오류를 알려준다. 화면마다 이 코드를 해석하면 같은 오류에 다른 문구가 나오고, 영어 메시지가 그대로 보일 수 있다.</li>
+</ul>
+<h3>선택 이유</h3>
+<p>"어떻게 만드는가"를 한곳에 모으면 호출하는 쪽은 규칙을 몰라도 올바른 객체를 받는다. <code>PlanFactory</code>는 계획을, <code>ErrorFactory</code>는 사용자에게 보여줄 오류(<code>AppError</code>)를 만든다.</p>
+<h3>구조</h3>
+<div class="dia">
+  <div class="flow" style="margin-bottom:2mm">
+    <div class="col">
+      <div class="box"><b>PlanService.createPlan()</b></div>
+      <div class="box"><b>planAdapter.fromDoc()</b></div>
+    </div>
+    <div class="arrow"><i>→</i></div>
+    <div class="box hl"><b>PlanFactory</b><span>createNew(ownerId, input) · fromData(data)</span></div>
+    <div class="arrow"><i>→</i></div>
+    <div class="box ext"><b>Plan</b><span>변경 불가 객체</span></div>
+  </div>
+  <div class="flow">
+    <div class="box"><b>서비스의 catch</b><span>PlanService.run() · AuthService</span></div>
+    <div class="arrow"><i>→</i></div>
+    <div class="box hl"><b>ErrorFactory</b><span>validation() · rule() · fromUnknown(err)</span></div>
+    <div class="arrow"><i>→</i></div>
+    <div class="box ext"><b>AppError</b><span>한국어 메시지</span></div>
+  </div>
+</div>
+<h3>핵심 코드</h3>
+<pre><code>export const PlanFactory = {
+  createNew(ownerId, { title, memo = '', dueDate }) {
+    return new Plan({ ownerId, title: title.trim(), memo, dueDate, status: 'todo' })
+  },
+  fromData(data) { return new Plan(data) },
+}
+
+export const ErrorFactory = {
+  validation(message) { return new AppError('validation', message) },
+  rule(message)       { return new AppError('rule', message) },
+  fromUnknown(err) {
+    if (err instanceof AppError) return err
+    const code = err?.code ?? 'unknown'
+    const message = FIREBASE_MESSAGES[code] ?? '요청을 처리하지 못했습니다. 다시 시도하세요.'
+    return new AppError(code, message, err)
+  },
+}</code></pre>
+<h3>적용 전 · 후</h3>
+<div class="two ba">
+  <div><div class="cap before">적용 전 — 화면이 오류 코드를 해석</div><pre><code>try {
+  await signInWithEmailAndPassword(auth, id, pw)
+} catch (err) {
+  if (err.code === 'auth/invalid-credential')
+    setError('이메일 또는 비밀번호가 …')
+  else if (err.code === 'auth/weak-password')
+    setError('비밀번호는 6자 이상 …')
+  else setError(err.message) // 영어 원문 노출
+}</code></pre></div>
+  <div><div class="cap after">적용 후 — 화면은 message만 표시</div><pre><code>// LoginPage.jsx
+try {
+  await authService.signIn(
+    form.email, form.password)
+} catch (err) {
+  setError(err.message)  // 항상 한국어 안내
+}</code></pre></div>
+</div>
+<h3>검증</h3>
+<ul>
+  <li><code>tests/Plan.test.js</code> — "새 계획은 todo 상태, 제목 공백 제거, 소유자 지정"</li>
+  <li><code>tests/PlanService.test.js</code> — "Firebase 오류 코드를 한국어 메시지로", "저장소 오류는 AppError로 변환된다(성공으로 보이지 않음)"</li>
+  <li>화면 검증 V01 — 틀린 계정으로 로그인하면 "이메일 또는 비밀번호가 올바르지 않습니다"가 표시된다.</li>
+</ul>
+</section>
+
+<!-- 3 State -->
+<section class="pattern">
+<h2>3.3 State <span class="tag">행위 패턴</span><small>src/domain/planStates.js</small></h2>
+<h3>해결한 문제</h3>
+<p>계획은 상태에 따라 할 수 있는 일이 다르다. 완료한 계획은 수정할 수 없고 '다시 진행'으로만 바꿀 수 있다.
+이 판단을 <code>if (status === 'done')</code>으로 쓰면 엔티티, 서비스, 버튼을 그리는 화면에 같은 조건이 반복되고, 상태가 하나 늘면 모든 곳을 찾아 고쳐야 한다.</p>
+<h3>선택 이유</h3>
+<p>"현재 상태에 따라 행동이 달라진다"는 문제에 그대로 맞는 패턴이다. 상태마다 클래스를 두고 <b>수정 가능 여부</b>와 <b>갈 수 있는 다음 상태</b>를 그 클래스가 답하게 했다.
+<code>Plan</code>은 자신의 상태 객체에 판단을 맡긴다.</p>
+<h3>구조</h3>
+<div class="dia"><div class="flow">
+  <div class="box"><b>Plan</b><span>canEdit() · changeStatus()<br>→ this.state에 위임</span></div>
+  <div class="arrow">getPlanState(status)<i>→</i></div>
+  <div class="box hl"><b>PlanState</b><span>canEdit() · allowedNext()<br>canTransitionTo(next)</span></div>
+  <div class="arrow">상속<i>◁</i></div>
+  <div class="col">
+    <div class="box"><b>TodoState</b><span>수정 가능 → 진행 중, 완료</span></div>
+    <div class="box"><b>InProgressState</b><span>수정 가능 → 할 일, 완료</span></div>
+    <div class="box"><b>DoneState</b><span>수정 불가 → 진행 중</span></div>
+  </div>
+</div></div>
+<h3>핵심 코드</h3>
+<pre><code>class DoneState extends PlanState {            // planStates.js
+  constructor() { super('done', '완료') }
+  canEdit() { return false }                   // 서비스 규칙: 완료한 계획은 수정 불가
+  allowedNext() { return ['in_progress'] }     // '다시 진행'으로만 되돌린다
+}
+
+changeStatus(nextKey, now = new Date()) {      // Plan.js: 상태 객체에 판단을 맡긴다
+  if (!this.state.canTransitionTo(nextKey)) {
+    throw ErrorFactory.rule(
+      `'${this.state.label}'에서 '${getPlanState(nextKey).label}'(으)로 바꿀 수 없습니다.`)
+  }
+  return this.withChanges({ status: nextKey, completedAt: nextKey === 'done' ? now : null })
+}</code></pre>
+<h3>적용 전 · 후</h3>
+<div class="two ba">
+  <div><div class="cap before">적용 전 — 화면이 상태별로 분기</div><pre><code>{plan.status === 'todo' &amp;&amp; &lt;&gt;
+  &lt;button&gt;진행 시작&lt;/button&gt;
+  &lt;button&gt;완료&lt;/button&gt;&lt;/&gt;}
+{plan.status === 'in_progress' &amp;&amp; &lt;&gt;
+  &lt;button&gt;할 일로&lt;/button&gt;
+  &lt;button&gt;완료&lt;/button&gt;&lt;/&gt;}
+{plan.status === 'done' &amp;&amp;
+  &lt;button&gt;다시 진행&lt;/button&gt;}
+&lt;button disabled={plan.status === 'done'}&gt;
+  수정&lt;/button&gt;</code></pre></div>
+  <div><div class="cap after">적용 후 — 상태 객체에 물어본다</div><pre><code>// PlanItem.jsx
+{plan.state.allowedNext().map((next) =&gt; (
+  &lt;button key={next} onClick={…}&gt;
+    {라벨(next)}&lt;/button&gt;
+))}
+&lt;button disabled={!plan.canEdit()}&gt;수정&lt;/button&gt;</code></pre></div>
+</div>
+<p>화면에는 상태 이름을 비교하는 조건이 없다. 예를 들어 '보류' 상태를 추가한다면 상태 클래스 하나를 추가하면 되고, 버튼은 자동으로 맞춰진다.</p>
+<h3>검증</h3>
+<ul>
+  <li><code>tests/planStates.test.js</code> 4개 — 상태별 가능한 전이, "완료 → 수정 불가, 진행 중으로만 되돌릴 수 있음", 알 수 없는 상태는 오류</li>
+  <li><code>tests/Plan.test.js</code> — "완료된 계획은 수정 불가", "허용되지 않은 전이는 거절", "완료로 바꾸면 completedAt 기록, 다시 진행하면 해제"</li>
+  <li>화면 검증 V08·V09, U02 — 완료한 항목은 '다시 진행'과 '삭제'만 누를 수 있고 '수정'은 비활성화된다.</li>
+  <li>같은 규칙을 서버에서도 막는다. 권한 검증 R08b — 완료한 계획의 제목을 API로 직접 수정하면 403으로 거절된다.</li>
+</ul>
+</section>
+
+<!-- 4 Strategy -->
+<section class="pattern">
+<h2>3.4 Strategy <span class="tag">행위 패턴</span><small>src/domain/sortStrategies.js</small></h2>
+<h3>해결한 문제</h3>
+<p>목록을 마감일 · 상태 · 제목 · 최근 등록 순으로 정렬할 수 있어야 한다. 비교 로직을 화면 컴포넌트 안의 <code>switch</code>로 쓰면
+정렬 기준을 추가할 때마다 화면 코드와 선택 상자(<code>&lt;option&gt;</code>)를 함께 고쳐야 하고, 정렬만 따로 테스트하기도 어렵다.</p>
+<h3>선택 이유</h3>
+<p>"같은 일을 하는 여러 방법 중 하나를 골라 쓴다"는 상황이므로 Strategy가 맞다. 정렬 방법 하나를 <b>이름표(label) + 비교 함수(compare)</b>로 된 객체로 만들었다.
+화면은 어떤 전략을 쓸지 키(key)만 고른다.</p>
+<h3>구조</h3>
+<div class="dia"><div class="flow">
+  <div class="box"><b>PlansPage</b><span>sortKey만 보관<br>sortPlans(plans, sortKey)</span></div>
+  <div class="arrow">key로 선택<i>→</i></div>
+  <div class="box hl"><b>SORT_STRATEGIES</b><span>{ label, compare(a, b) }</span></div>
+  <div class="arrow"><i>→</i></div>
+  <div class="col">
+    <div class="flow"><div class="box"><b>dueDate</b><span>마감일 순</span></div><div class="box"><b>status</b><span>상태 순</span></div></div>
+    <div class="flow"><div class="box"><b>title</b><span>제목 순</span></div><div class="box"><b>recent</b><span>최근 등록 순</span></div></div>
+  </div>
+</div></div>
+<h3>핵심 코드</h3>
+<pre><code>const STATUS_ORDER = { in_progress: 0, todo: 1, done: 2 }
+
+export const SORT_STRATEGIES = {
+  dueDate: { label: '마감일 순', compare: (a, b) =&gt; a.dueDate.localeCompare(b.dueDate) },
+  status: {
+    label: '상태 순',                       // 진행 중 → 할 일 → 완료, 같으면 마감일 순
+    compare: (a, b) =&gt;
+      STATUS_ORDER[a.status] - STATUS_ORDER[b.status] || a.dueDate.localeCompare(b.dueDate),
+  },
+  title: { label: '제목 순', compare: (a, b) =&gt; a.title.localeCompare(b.title, 'ko') },
+  recent: {
+    label: '최근 등록 순',
+    compare: (a, b) =&gt;
+      (b.createdAt?.getTime?.() ?? Infinity) - (a.createdAt?.getTime?.() ?? Infinity),
+  },
+}
+
+export function sortPlans(plans, key) {
+  const strategy = SORT_STRATEGIES[key] ?? SORT_STRATEGIES.dueDate
+  return [...plans].sort(strategy.compare)        // 원본 배열은 바꾸지 않는다
+}</code></pre>
+<h3>적용 전 · 후</h3>
+<div class="two ba">
+  <div><div class="cap before">적용 전 — 화면 안에서 분기</div><pre><code>const sorted = [...plans].sort((a, b) =&gt; {
+  switch (sortKey) {
+    case 'dueDate':
+      return a.dueDate.localeCompare(b.dueDate)
+    case 'title':
+      return a.title.localeCompare(b.title)
+    case 'status':
+      return …
+  }
+})
+// &lt;option&gt;도 기준마다 직접 추가</code></pre></div>
+  <div><div class="cap after">적용 후 — 화면은 키만 고른다</div><pre><code>// PlansPage.jsx
+const visible = sortPlans(filtered, sortKey)
+
+&lt;select value={sortKey} onChange={…}&gt;
+  {Object.entries(SORT_STRATEGIES).map(
+    ([k, s]) =&gt; &lt;option key={k} value={k}&gt;
+      {s.label}&lt;/option&gt;)}
+&lt;/select&gt;</code></pre></div>
+</div>
+<p>선택 상자의 항목도 전략 목록에서 만들어지므로, 정렬 기준을 추가할 때는 <code>SORT_STRATEGIES</code>에 한 줄만 넣으면 된다.</p>
+<h3>검증</h3>
+<ul>
+  <li><code>tests/progressAndSort.test.js</code> — "마감일 순", "상태 순(진행 중 → 할 일 → 완료)", "제목 순", "원본 배열은 변경하지 않음"</li>
+  <li>화면에서 정렬 기준을 바꾸면 목록 순서가 바뀐다(그림 2의 '마감일 순' 선택 상자).</li>
+</ul>
+</section>
+
+<!-- 5 Adapter -->
+<section class="pattern">
+<h2>3.5 Adapter <span class="tag">구조 패턴</span><small>src/data/planAdapter.js</small></h2>
+<h3>해결한 문제</h3>
+<p>Firestore 문서와 앱 내부의 <code>Plan</code>은 모양이 다르다.</p>
+<table>
+  <tr><th>항목</th><th>Firestore 문서</th><th>앱 내부 Plan</th></tr>
+  <tr><td>문서 id</td><td>데이터 밖에 따로 있음 (<code>docSnap.id</code>)</td><td><code>plan.id</code> 필드</td></tr>
+  <tr><td>시각</td><td><code>Timestamp</code> 객체</td><td>자바스크립트 <code>Date</code></td></tr>
+  <tr><td>저장할 때의 시각</td><td><code>serverTimestamp()</code> 표식을 넣어야 함</td><td>신경 쓰지 않음</td></tr>
+</table>
+<p>이 차이를 화면이나 도메인 코드가 직접 다루면 <code>.toDate()</code> 호출과 Firestore import가 앱 전체로 퍼진다.</p>
+<h3>선택 이유</h3>
+<p>서로 맞지 않는 두 형식 사이에 변환기를 두는 것이 Adapter다. 변환을 한 파일에 모으면 도메인 계층은 Firestore를 몰라도 되고, 문서 구조가 바뀌어도 이 파일만 고치면 된다.</p>
+<h3>구조</h3>
+<div class="dia"><div class="flow">
+  <div class="box ext"><b>Firestore 문서</b><span>id 분리 · Timestamp</span></div>
+  <div class="arrow">fromDoc()<i>→</i><i>←</i>toNewDoc() / toUpdateDoc()</div>
+  <div class="box hl"><b>planAdapter</b><span>형식 변환</span></div>
+  <div class="arrow"><i>⇄</i></div>
+  <div class="box"><b>Plan (도메인)</b><span>id 필드 · Date</span></div>
+  <div class="arrow"><i>→</i></div>
+  <div class="box"><b>서비스 · 화면</b><span>Firestore 형식을 모름</span></div>
+</div></div>
+<h3>핵심 코드</h3>
+<pre><code>const toDate = (v) =&gt; (v &amp;&amp; typeof v.toDate === 'function' ? v.toDate() : (v ?? null))
+
+export const planAdapter = {
+  fromDoc(docSnap) {                         // Firestore → 도메인
+    const d = docSnap.data()
+    return PlanFactory.fromData({
+      id: docSnap.id,                        // 문서 밖에 있던 id를 필드로 넣는다
+      ownerId: d.ownerId, title: d.title, memo: d.memo ?? '',
+      status: d.status, dueDate: d.dueDate,
+      createdAt: toDate(d.createdAt),        // Timestamp → Date
+      updatedAt: toDate(d.updatedAt),
+      completedAt: toDate(d.completedAt),
+    })
+  },
+  toNewDoc(plan) {                           // 도메인 → Firestore (등록)
+    return {
+      ownerId: plan.ownerId, title: plan.title, memo: plan.memo,
+      status: plan.status, dueDate: plan.dueDate,
+      createdAt: serverTimestamp(), updatedAt: serverTimestamp(), completedAt: null,
+    }
+  },
+  toUpdateDoc(plan) { … }                    // 도메인 → Firestore (수정): ownerId·createdAt은 보내지 않는다
+}</code></pre>
+<h3>적용 전 · 후</h3>
+<div class="two ba">
+  <div><div class="cap before">적용 전 — 화면이 Firestore 형식을 다룸</div><pre><code>snap.docs.map((d) =&gt; ({ id: d.id, ...d.data() }))
+
+// 화면·정렬 코드 곳곳에서
+plan.createdAt.toDate().getTime()
+plan.completedAt?.toDate()</code></pre></div>
+  <div><div class="cap after">적용 후 — 저장소에서 한 번만 변환</div><pre><code>// FirestorePlanRepository.js
+onSnapshot(q, (snap) =&gt;
+  onNext(snap.docs.map(planAdapter.fromDoc)))
+
+// 그 뒤로는 어디서나 평범한 Date
+plan.createdAt.getTime()</code></pre></div>
+</div>
+<h3>검증</h3>
+<ul>
+  <li><code>tests/</code>의 테스트 파일 6개 중 <code>firebase</code>를 import하는 파일이 없다. 도메인과 서비스가 Firestore 형식에 의존하지 않는다는 뜻이다.</li>
+  <li>'최근 등록 순' 정렬은 <code>createdAt.getTime()</code>으로 비교한다. Adapter가 <code>Timestamp</code>를 <code>Date</code>로 바꿔 주기 때문에 가능하다.</li>
+  <li>수정용 문서에 <code>ownerId</code>와 <code>createdAt</code>을 넣지 않으므로 Security Rules의 "소유자·생성일 변경 금지" 조건과 맞는다(R03b 허용).</li>
+  <li>화면 검증 V12, D04 — 새로고침 후 Firestore에서 다시 읽은 데이터가 그대로 표시된다.</li>
+</ul>
+</section>
+
+<!-- 6 Repository -->
+<section class="pattern">
+<h2>3.6 Repository <span class="tag">구조 패턴</span><small>src/data/FirestorePlanRepository.js · InMemoryPlanRepository.js</small></h2>
+<h3>해결한 문제</h3>
+<p>서비스가 <code>addDoc</code>, <code>updateDoc</code> 같은 Firestore 함수를 직접 부르면, "중복 제목은 거절된다" 같은 서비스 규칙 하나를 테스트하는 데에도
+실제 Firebase 프로젝트와 네트워크, 로그인이 필요하다. 테스트가 느려지고 GitHub Actions에서 돌리기도 어렵다.</p>
+<h3>선택 이유</h3>
+<p>저장소를 <b>"계획을 구독하고, 넣고, 고치고, 지우는 곳"</b>이라는 인터페이스로 감추면, 서비스는 그 뒤에 무엇이 있는지 몰라도 된다.
+실제 앱에는 Firestore 구현을, 테스트에는 메모리 구현을 끼운다.</p>
+<h3>구조</h3>
+<div class="dia"><div class="flow">
+  <div class="box"><b>PlanService</b><span>this.repo만 안다</span></div>
+  <div class="arrow">생성자 주입<i>→</i></div>
+  <div class="box hl"><b>저장소 인터페이스</b><span>subscribeByOwner(ownerId, onNext, onError)<br>add(plan) · update(plan) · remove(id)</span></div>
+  <div class="arrow">구현<i>◁</i></div>
+  <div class="col">
+    <div class="box"><b>FirestorePlanRepository</b><span>실제 앱 (container.js에서 주입)</span></div>
+    <div class="box"><b>InMemoryPlanRepository</b><span>테스트 (Map에 저장)</span></div>
+  </div>
+</div></div>
+<h3>핵심 코드</h3>
+<pre><code>export class FirestorePlanRepository {
+  constructor(db) { this.col = collection(db, 'plans') }
+
+  subscribeByOwner(ownerId, onNext, onError) {
+    const q = query(this.col, where('ownerId', '==', ownerId))
+    return onSnapshot(q, (snap) =&gt; onNext(snap.docs.map(planAdapter.fromDoc)), onError)
+  }
+  async add(plan)    { return (await addDoc(this.col, planAdapter.toNewDoc(plan))).id }
+  async update(plan) { await updateDoc(doc(this.col, plan.id), planAdapter.toUpdateDoc(plan)) }
+  async remove(id)   { await deleteDoc(doc(this.col, id)) }
+}</code></pre>
+<h3>적용 전 · 후</h3>
+<div class="two ba">
+  <div><div class="cap before">적용 전 — 서비스가 Firestore를 직접 호출</div><pre><code>async createPlan(ownerId, input) {
+  // 규칙 검사 …
+  await addDoc(collection(db, 'plans'), {
+    ownerId, ...input, status: 'todo',
+    createdAt: serverTimestamp(),
+  })
+}
+// 테스트하려면 실제 DB가 필요</code></pre></div>
+  <div><div class="cap after">적용 후 — 저장소를 바꿔 끼운다</div><pre><code>// 실제 앱 (container.js)
+new PlanService(new FirestorePlanRepository(db))
+
+// 테스트 (PlanService.test.js)
+const repo = new InMemoryPlanRepository()
+const service = new PlanService(repo, 고정된_시계)</code></pre></div>
+</div>
+<h3>검증</h3>
+<ul>
+  <li><code>tests/PlanService.test.js</code>의 서비스 테스트 8개가 메모리 저장소로 실행된다. 전체 테스트 35개가 네트워크 없이 약 0.15초에 끝난다.</li>
+  <li>GitHub Actions에는 Firebase 설정(비밀 값)을 넣지 않았는데도 테스트가 통과한다(4.6).</li>
+  <li>실제 Firestore 구현은 배포 사이트에서 등록 · 수정 · 삭제로 확인했다(V06 · V07 · V11, D03, U02 · U04).</li>
+</ul>
+</section>
+
+<!-- 7 Facade -->
+<section class="pattern">
+<h2>3.7 Facade <span class="tag">구조 패턴</span><small>src/services/PlanService.js · AuthService.js</small></h2>
+<h3>해결한 문제</h3>
+<p>계획 하나를 등록하려면 ① 입력 검사 ② 중복 제목 검사 ③ 계획 객체 생성 ④ 저장 ⑤ 오류를 사용자 메시지로 변환, 다섯 단계를 순서대로 거쳐야 한다.
+화면이 이 순서를 직접 수행하면 등록 폼과 수정 폼에 같은 코드가 반복되고, 한 단계를 빠뜨려도 알아차리기 어렵다.</p>
+<h3>선택 이유</h3>
+<p>여러 부품을 쓰는 복잡한 절차 앞에 <b>단순한 창구 하나</b>를 두는 것이 Facade다. 화면은 <code>planService.createPlan(...)</code> 한 줄만 부르고, 성공하면 끝, 실패하면 <code>err.message</code>를 보여주면 된다.
+<code>AuthService</code>도 같은 방식으로 Firebase Auth의 여러 함수를 로그인 · 회원가입 · 로그아웃 · 상태 구독 네 가지 동작으로 줄였다.</p>
+<h3>구조</h3>
+<div class="dia"><div class="flow">
+  <div class="box"><b>화면</b><span>PlansPage · PlanForm<br>PlanItem</span></div>
+  <div class="arrow">메서드 1개 호출<i>→</i></div>
+  <div class="box hl"><b>PlanService</b><span>createPlan · editPlan<br>changeStatus · deletePlan<br>subscribe · today</span></div>
+  <div class="arrow"><i>→</i></div>
+  <div class="col">
+    <div class="flow"><div class="box"><b>validatePlanInput</b><span>입력 검사</span></div><div class="box"><b>Plan · State</b><span>상태 규칙</span></div></div>
+    <div class="flow"><div class="box"><b>PlanFactory</b><span>객체 생성</span></div><div class="box"><b>Repository</b><span>저장</span></div><div class="box"><b>ErrorFactory</b><span>오류 변환</span></div></div>
+  </div>
+</div></div>
+<h3>핵심 코드</h3>
+<pre><code>createPlan(ownerId, input, existingPlans = []) {
+  return this.run(async () =&gt; {                        // run(): 어떤 오류든 AppError로 바꿔 던진다
+    this.assertValid(input)                            // ① 입력 검사 (필드별 오류 포함)
+    this.assertNoDuplicate(input.title, existingPlans) // ② 서비스 규칙: 미완료 계획끼리 제목 중복 금지
+    return this.repo.add(PlanFactory.createNew(ownerId, input))  // ③ 생성 ④ 저장
+  })
+}
+
+editPlan(plan, input, existingPlans = []) {
+  return this.run(async () =&gt; {
+    // 이미 지난 마감일을 그대로 두는 수정은 허용한다 (마감일을 바꿀 때만 과거 날짜 검사)
+    this.assertValid(input, { checkPastDue: input.dueDate !== plan.dueDate })
+    this.assertNoDuplicate(input.title, existingPlans, plan.id)
+    await this.repo.update(plan.edit(input))           // plan.edit(): 완료 상태면 여기서 거절 (State)
+  })
+}</code></pre>
+<h3>적용 전 · 후</h3>
+<div class="two ba">
+  <div><div class="cap before">적용 전 — 화면이 모든 단계를 수행</div><pre><code>async function handleCreate(values) {
+  if (!values.title.trim())
+    return setError('제목을 …')
+  if (values.dueDate &lt; today)
+    return setError('마감일은 …')
+  if (plans.some((p) =&gt; 같은_제목(p, values)))
+    return setError('같은 제목의 …')
+  try {
+    await addDoc(collection(db, 'plans'), {…})
+  } catch (err) { setError(번역(err.code)) }
+}</code></pre></div>
+  <div><div class="cap after">적용 후 — 화면은 한 줄</div><pre><code>// PlansPage.jsx
+const handleCreate = async (values) =&gt; {
+  setNotice(null)
+  await planService.createPlan(
+    user.uid, values, plans)
+  setNotice('계획을 추가했습니다.')
+}
+// 실패하면 예외가 PlanForm으로 전달되어
+// 입력값을 유지한 채 이유를 표시한다</code></pre></div>
+</div>
+<h3>검증</h3>
+<ul>
+  <li><code>tests/PlanService.test.js</code> 8개 — 잘못된 입력은 저장하지 않고 필드별 오류, 미완료 중복 제목 거절, 완료한 계획과 같은 제목은 다시 등록 가능, 완료한 계획 수정 거절 후 기존 데이터 유지, 상태 변경과 삭제, 저장소 오류 변환 등</li>
+  <li><code>src/pages/</code>와 <code>src/components/</code>에는 <code>firebase</code>를 import하는 파일이 없다. 화면이 서비스만 통한다는 뜻이다.</li>
+  <li>화면 검증 V04 · V05(입력 오류), V10 · U03(중복 거절) — 거절된 요청은 저장되지 않고 이유가 표시된다.</li>
+</ul>
+</section>
+
+<!-- 8 Observer -->
+<section class="pattern">
+<h2>3.8 Observer <span class="tag">행위 패턴</span><small>src/context/AppProviders.jsx · src/hooks/usePlans.js</small></h2>
+<h3>해결한 문제</h3>
+<ul>
+  <li><b>목록</b>: 등록 · 수정 · 삭제를 할 때마다 화면이 "목록을 다시 불러와라"를 직접 호출해야 한다면, 한 곳에서 빠뜨렸을 때 화면과 실제 데이터가 달라진다.</li>
+  <li><b>로그인 상태</b>: 헤더, 라우트, 메인 화면이 모두 로그인 여부를 알아야 한다. 로그인 · 로그아웃할 때 이들을 하나씩 갱신하기는 어렵다.</li>
+</ul>
+<h3>선택 이유</h3>
+<p>"상태가 바뀌면 관심 있는 쪽에 알려준다"가 Observer다. Firebase가 제공하는 구독 함수(<code>onAuthStateChanged</code>, <code>onSnapshot</code>)를 서비스로 감싸고,
+React 쪽에서는 Context와 훅이 구독자가 된다. 구독 함수는 <b>구독 해제 함수</b>를 돌려주고, 화면이 사라질 때 React가 이를 호출한다.</p>
+<h3>구조</h3>
+<div class="dia"><div class="flow">
+  <div class="col">
+    <div class="box ext"><b>Firebase Auth</b><span>로그인 상태</span></div>
+    <div class="box ext"><b>Firestore 쿼리</b><span>내 계획 목록</span></div>
+  </div>
+  <div class="arrow">변경 알림<i>→</i></div>
+  <div class="col">
+    <div class="box hl"><b>AuthService.onChange()</b></div>
+    <div class="box hl"><b>PlanService.subscribe()</b></div>
+  </div>
+  <div class="arrow"><i>→</i></div>
+  <div class="col">
+    <div class="box"><b>AuthProvider</b><span>{ user, loading }</span></div>
+    <div class="box"><b>usePlans(uid)</b><span>{ plans, loading, error }</span></div>
+  </div>
+  <div class="arrow">다시 그림<i>→</i></div>
+  <div class="col">
+    <div class="box"><b>Header · 라우트</b></div>
+    <div class="box"><b>달성 현황 · 목록</b></div>
+  </div>
+</div></div>
+<h3>핵심 코드</h3>
+<pre><code>// AppProviders.jsx — 로그인 상태 구독. onChange가 돌려준 해제 함수를 useEffect가 정리 때 호출한다
+useEffect(() =&gt; authService.onChange((user) =&gt; setState({ user, loading: false })), [authService])
+
+// usePlans.js — 로그인한 사용자의 목록 구독
+useEffect(() =&gt; {
+  if (!ownerId) return undefined
+  return planService.subscribe(
+    ownerId,
+    (plans) =&gt; setState({ plans, loading: false, error: null }),
+    (error) =&gt; setState((s) =&gt; ({ ...s, loading: false, error })),
+  )
+}, [ownerId, planService])</code></pre>
+<h3>적용 전 · 후</h3>
+<div class="two ba">
+  <div><div class="cap before">적용 전 — 바꿀 때마다 직접 다시 읽기</div><pre><code>async function handleCreate(values) {
+  await addPlan(values)
+  await reloadPlans()      // 잊으면 목록이 안 바뀜
+}
+async function handleDelete(plan) {
+  await removePlan(plan)
+  await reloadPlans()      // 여기도, 수정에도, …
+}</code></pre></div>
+  <div><div class="cap after">적용 후 — 저장만 하면 알아서 갱신</div><pre><code>const { plans, loading, error } =
+  usePlans(user.uid)
+
+const handleDelete = async (plan) =&gt; {
+  await planService.deletePlan(plan)
+  // 목록 갱신 코드 없음:
+  // 구독이 새 목록을 전달한다
+}</code></pre></div>
+</div>
+<p>로그인도 같다. <code>LoginPage</code>에는 "로그인 성공 후 메인으로 이동" 코드가 없다. 로그인에 성공하면 Auth 상태가 바뀌고, 이를 구독하던 <code>GuestRoute</code>가 메인 화면으로 보낸다.</p>
+<h3>검증</h3>
+<ul>
+  <li><code>tests/PlanService.test.js</code> — "등록하면 구독자(Observer)에게 새 목록이 전달된다", "다른 사용자 데이터는 구독 목록에 포함되지 않는다"</li>
+  <li>화면 검증 V06 · V08 · V11 — 등록, 상태 변경, 삭제 직후 새로고침 없이 목록과 달성률이 바뀐다.</li>
+  <li>V02 · D02 — 가입 · 로그인 성공 즉시 메인 화면으로 이동하고 헤더에 계정이 표시된다. D05 · U06 — 로그아웃하면 바로 로그인 화면으로 간다.</li>
+</ul>
+</section>
+
+<!-- 9 Proxy -->
+<section class="pattern">
+<h2>3.9 Proxy <span class="tag">구조 패턴</span><small>src/routes/ProtectedRoute.jsx</small></h2>
+<h3>해결한 문제</h3>
+<p>로그인한 사용자만 볼 수 있는 화면이 있다. 화면 컴포넌트마다 맨 위에 "로그인 안 했으면 로그인 화면으로 보내기"를 넣으면 화면이 늘 때마다 반복해야 하고,
+한 화면에서 빠뜨리면 그대로 노출된다. 또 로그인 상태를 아직 확인하는 중인 순간에 화면이 잠깐 보이는 문제도 화면마다 따로 처리해야 한다.</p>
+<h3>선택 이유</h3>
+<p>실제 대상 <b>앞에 같은 자리로 서서 접근을 대신 통제</b>하는 것이 Proxy(보호 프록시)다. <code>ProtectedRoute</code>는 라우트 설정에서 실제 화면이 놓일 자리를 차지하고,
+조건을 만족할 때만 실제 화면(<code>&lt;Outlet /&gt;</code>)을 내보낸다. 화면 컴포넌트는 자신이 보호받는지 알 필요가 없다.</p>
+<h3>구조</h3>
+<div class="dia"><div class="flow">
+  <div class="box"><b>주소 요청</b><span>/</span></div>
+  <div class="arrow"><i>→</i></div>
+  <div class="box hl"><b>ProtectedRoute</b><span>useAuth()로 상태 확인</span></div>
+  <div class="col">
+    <div class="flow"><div class="arrow">확인 중<i>→</i></div><div class="box"><b>"로그인 상태 확인 중…"</b></div></div>
+    <div class="flow"><div class="arrow">로그인 안 함<i>→</i></div><div class="box"><b>/login 으로 이동</b></div></div>
+    <div class="flow"><div class="arrow">로그인함<i>→</i></div><div class="box ext"><b>PlansPage</b><span>실제 화면</span></div></div>
+  </div>
+</div></div>
+<h3>핵심 코드</h3>
+<pre><code>export default function ProtectedRoute() {
+  const { user, loading } = useAuth()
+  const location = useLocation()
+  if (loading) return &lt;p className="page muted"&gt;로그인 상태 확인 중…&lt;/p&gt;
+  if (!user) return &lt;Navigate to="/login" replace state={{ from: location.pathname }} /&gt;
+  return &lt;Outlet /&gt;                       // 조건을 만족할 때만 실제 화면을 그린다
+}
+
+// App.jsx — 보호할 화면을 ProtectedRoute 안에 넣기만 하면 된다
+&lt;Route element={&lt;ProtectedRoute /&gt;}&gt;
+  &lt;Route path="/" element={&lt;PlansPage /&gt;} /&gt;
+&lt;/Route&gt;</code></pre>
+<h3>적용 전 · 후</h3>
+<div class="two ba">
+  <div><div class="cap before">적용 전 — 화면마다 확인 코드</div><pre><code>function PlansPage() {
+  const { user, loading } = useAuth()
+  if (loading) return &lt;p&gt;확인 중…&lt;/p&gt;
+  if (!user) return &lt;Navigate to="/login" /&gt;
+  // … 실제 화면 …
+}
+// 보호할 화면마다 같은 코드 반복</code></pre></div>
+  <div><div class="cap after">적용 후 — 화면은 로그인을 전제로 작성</div><pre><code>function PlansPage() {
+  const { user } = useAuth()   // 항상 로그인된 상태
+  const { plans } = usePlans(user.uid)
+  // … 실제 화면 …
+}</code></pre></div>
+</div>
+<div class="note"><p><b>이 Proxy가 막는 범위</b> — <code>ProtectedRoute</code>는 화면을 보여줄지 말지만 정한다. 브라우저에서 실행되는 코드이므로 데이터 자체를 지키지는 못한다.
+데이터는 Firestore Security Rules가 지킨다. 그래서 두 가지를 따로 검증했다: 화면 이동은 V14 · D01, 데이터 접근은 R01 · R02.</p></div>
+<h3>검증</h3>
+<ul>
+  <li>화면 검증 V14, 배포 검증 D01 · U01 — 로그아웃 상태에서 <code>/</code>에 접속하면 주소가 <code>/login</code>으로 바뀌고 로그인 화면이 나온다.</li>
+  <li>권한 검증 R01 · R02 — 로그인하지 않고 API로 직접 계획을 읽거나 만들려고 하면 서버가 403으로 거절한다.</li>
+</ul>
+</section>
+
+<!-- ============ 4. 검증 결과 ============ -->
+<h1>4. 검증 결과</h1>
+
+<h2>4.1 요약</h2>
+<table>
+  <tr><th>검증</th><th>방법</th><th>결과</th><th>기록</th></tr>
+  <tr><td>자동 테스트</td><td><code>npm test</code> (vitest)</td><td class="ok nowrap">35 / 35 통과</td><td><code>tests/</code></td></tr>
+  <tr><td>정적 검사 · 빌드</td><td><code>npm run lint</code>, <code>npm run build</code></td><td class="ok nowrap">경고 없음 · 성공</td><td>-</td></tr>
+  <tr><td>화면 동작 (로컬)</td><td>직접 조작, 캡처</td><td class="ok nowrap">V01~V14, 14 / 14 통과</td><td rowspan="3"><code>docs/verification.md</code></td></tr>
+  <tr><td>배포 환경</td><td>배포 주소에서 직접 조작, <code>curl</code></td><td class="ok nowrap">D00~D06, 7 / 7 통과</td></tr>
+  <tr><td>UI 개편 후 재확인</td><td>재배포 후 처음부터 다시 조작</td><td class="ok nowrap">U01~U06, 6 / 6 통과</td></tr>
+  <tr><td>권한 (Security Rules)</td><td>API 직접 요청 (<code>npm run verify:rules</code>)</td><td class="ok nowrap">15 / 15 통과</td><td><code>docs/rules-verification-result.md</code></td></tr>
+  <tr><td>GitHub Actions</td><td>push · PR마다 lint → test → build</td><td class="ok nowrap">8회 실행, 모두 성공</td><td>저장소 Actions 탭</td></tr>
+</table>
+<p>검증 중 화면 문제 3건(I01~I03)을 발견해 모두 고쳤다(4.7). 서버 쪽에서 검사하지 못하는 규칙 등 남은 한계는 4.8에 적었다.</p>
+
+<h2>4.2 자동 테스트</h2>
+<table>
+  <tr><th>파일</th><th class="center">개수</th><th>확인하는 것</th></tr>
+  <tr><td><code>planStates.test.js</code></td><td class="center">4</td><td>상태별 가능한 전이, 완료 상태의 수정 불가</td></tr>
+  <tr><td><code>Plan.test.js</code></td><td class="center">6</td><td>새 계획의 초기값, 객체 불변성, 완료 시각 기록·해제, 완료 후 수정 거절, 기한 지남 판단</td></tr>
+  <tr><td><code>validators.test.js</code></td><td class="center">7</td><td>빈 제목, 50자·200자 경계, 마감일 누락·형식 오류·과거 날짜</td></tr>
+  <tr><td><code>progressAndSort.test.js</code></td><td class="center">6</td><td>달성률 계산(빈 목록 0%, 반올림), 정렬 3종, 원본 배열 유지</td></tr>
+  <tr><td><code>PlanService.test.js</code></td><td class="center">9</td><td>등록 → 구독자 전달, 다른 사용자 데이터 제외, 중복 제목 거절, 완료 후 수정 거절과 데이터 유지, 오류 변환</td></tr>
+  <tr><td><code>dates.test.js</code></td><td class="center">3</td><td>날짜 차이(월·연 경계), D-day 문구, 화면용 날짜 형식</td></tr>
+</table>
+<pre><code> RUN  v5.1.2
+
+ Test Files  6 passed (6)
+      Tests  35 passed (35)
+   Duration  146ms</code></pre>
+<p class="small muted">테스트는 Firebase에 연결하지 않는다. 서비스 테스트는 메모리 저장소(3.6)와 고정된 시계를 주입해 "오늘 날짜"에 좌우되지 않게 했다.</p>
+
+<h2>4.3 화면 동작 검증 (V01~V14)</h2>
+<p>로컬 개발 서버에서 실제 Firebase 프로젝트에 연결해 직접 조작했다. 정상 동작뿐 아니라 <b>거절되어야 하는 경우</b>(V01, V04, V05, V09, V10, V14)를 함께 확인했다.</p>
+<table>
+  <tr><th>#</th><th>수행 동작</th><th>예상 결과</th><th>실제 결과</th></tr>
+  <tr><td>V01</td><td>가입하지 않은 이메일로 로그인</td><td>오류 안내</td><td class="ok">"이메일 또는 비밀번호가 올바르지 않습니다" 표시</td></tr>
+  <tr><td>V02</td><td>회원가입</td><td>메인으로 이동</td><td class="ok">자동 로그인, 헤더에 계정 표시</td></tr>
+  <tr><td>V03</td><td>신규 계정으로 메인 진입</td><td>빈 목록 안내</td><td class="ok">"아직 계획이 없습니다" 표시, 달성률 0%</td></tr>
+  <tr><td>V04</td><td>제목을 비우고 추가</td><td>거절, 이유 표시</td><td class="ok">"제목을 입력하세요." 표시, 저장 안 됨</td></tr>
+  <tr><td>V05</td><td>마감일을 어제로 입력</td><td>거절, 이유 표시</td><td class="ok">"마감일은 오늘 이후여야 합니다" 표시, 저장 안 됨</td></tr>
+  <tr><td>V06</td><td>정상 입력으로 추가</td><td>목록·달성 현황 반영</td><td class="ok">목록에 추가, 전체 1 · 할 일 1, 입력칸 초기화</td></tr>
+  <tr><td>V07</td><td>제목 수정</td><td>변경 반영</td><td class="ok">바뀐 제목 표시</td></tr>
+  <tr><td>V08</td><td>상태를 완료로 변경</td><td>배지·달성률 변경</td><td class="ok">완료 배지, 취소선, 달성률 0% → 100%</td></tr>
+  <tr><td>V09</td><td>완료한 계획의 수정 버튼 확인</td><td>수정 불가</td><td class="ok">수정 버튼 비활성화, '다시 진행' · '삭제'만 가능</td></tr>
+  <tr><td>V10</td><td>미완료 계획과 같은 제목으로 추가</td><td>거절, 이유 표시</td><td class="ok">"같은 제목의 진행 중인 계획이 이미 있습니다" 표시, 개수 유지</td></tr>
+  <tr><td>V11</td><td>삭제 → 확인</td><td>목록에서 제거</td><td class="ok">확인창 후 삭제, 전체 2 → 1</td></tr>
+  <tr><td>V12</td><td>새로고침</td><td>데이터 유지</td><td class="ok">계획과 로그인 상태 유지</td></tr>
+  <tr><td>V13</td><td>로그아웃 → 다시 로그인</td><td>데이터 유지</td><td class="ok">기존 계획 그대로 표시</td></tr>
+  <tr><td>V14</td><td>로그아웃 상태에서 <code>/</code> 접속</td><td><code>/login</code>으로 이동</td><td class="ok">로그인 화면으로 이동</td></tr>
+</table>
+<div class="two" style="margin-bottom:3.2mm">
+  <figure style="margin:0"><img src="img/04_invalid_input.jpg" alt="V04" /><figcaption>그림 3. V04 — 빈 제목 거절 (UI 개편 전 화면)</figcaption></figure>
+  <figure style="margin:0"><img src="img/08_09_done_locked.jpg" alt="V08 V09" /><figcaption>그림 4. V08 · V09 — 완료 후 수정 버튼 비활성화 (UI 개편 전 화면)</figcaption></figure>
+</div>
+<p class="small muted">V01~V14와 D00~D06은 UI를 개편하기 전에 수행했다. 개편에서는 화면 배치와 스타일, 표시용 날짜 함수만 바꿨고 도메인 규칙 · 서비스 · Firestore 접근 코드 · Security Rules는 바꾸지 않았다.
+개편 뒤에는 자동 테스트를 다시 돌리고 배포 사이트에서 U01~U06을 다시 확인했다(4.5).</p>
+
+<h2>4.4 권한(Security Rules) 검증</h2>
+<p>화면에서 버튼을 숨기거나 막아도, 브라우저 밖에서 Firestore API를 직접 호출하면 화면의 검사는 모두 건너뛸 수 있다. 그래서 <b>화면을 거치지 않는 직접 요청</b>으로 서버 규칙을 검증했다.</p>
+<ul>
+  <li><b>방법</b>: <code>scripts/verify-rules.mjs</code>가 Firebase REST API로 로그인해 토큰을 받고, Firestore REST API에 읽기 · 생성 · 수정 · 삭제 · 목록 조회를 직접 보낸다. 대상은 콘솔에 게시된 실제 규칙이다.</li>
+  <li><b>요청자</b>: 비로그인(토큰 없음), 계정 A(본인), 계정 B(다른 사용자)</li>
+  <li><b>판정</b>: HTTP 200이면 허용, 403 PERMISSION_DENIED이면 거절. 거절된 뒤에는 A의 데이터가 그대로인지도 다시 읽어 확인했다.</li>
+</ul>
+<table>
+  <tr><th>#</th><th>요청자</th><th>동작</th><th class="center">예상</th><th class="center">실제</th><th class="center">HTTP</th><th>비고</th></tr>
+  <tr><td>R00</td><td>A</td><td>본인 계획 생성</td><td class="center">허용</td><td class="center ok">허용</td><td class="center">200</td><td></td></tr>
+  <tr><td>R01</td><td>비로그인</td><td>A의 계획 읽기</td><td class="center">거절</td><td class="center ok">거절</td><td class="center">403</td><td></td></tr>
+  <tr><td>R02</td><td>비로그인</td><td>계획 생성</td><td class="center">거절</td><td class="center ok">거절</td><td class="center">403</td><td></td></tr>
+  <tr><td>R03a</td><td>A</td><td>본인 계획 읽기</td><td class="center">허용</td><td class="center ok">허용</td><td class="center">200</td><td></td></tr>
+  <tr><td>R03b</td><td>A</td><td>본인 계획 제목 수정</td><td class="center">허용</td><td class="center ok">허용</td><td class="center">200</td><td></td></tr>
+  <tr><td>R04a</td><td>B</td><td>A의 계획 읽기 (문서 직접)</td><td class="center">거절</td><td class="center ok">거절</td><td class="center">403</td><td></td></tr>
+  <tr><td>R04b</td><td>B</td><td>A의 계획 목록 조회 (ownerId = A)</td><td class="center">거절</td><td class="center ok">거절</td><td class="center">403</td><td></td></tr>
+  <tr><td>R05</td><td>B</td><td>A의 계획 제목 수정</td><td class="center">거절</td><td class="center ok">거절</td><td class="center">403</td><td>A의 제목 그대로</td></tr>
+  <tr><td>R06</td><td>B</td><td>A의 계획 삭제</td><td class="center">거절</td><td class="center ok">거절</td><td class="center">403</td><td>문서 남아 있음</td></tr>
+  <tr><td>R07</td><td>B</td><td>ownerId를 A로 속여 생성</td><td class="center">거절</td><td class="center ok">거절</td><td class="center">403</td><td></td></tr>
+  <tr><td>R07b</td><td>A</td><td>시작 상태를 '완료'로 생성</td><td class="center">거절</td><td class="center ok">거절</td><td class="center">403</td><td>서비스 규칙</td></tr>
+  <tr><td>R08a</td><td>A</td><td>본인 계획을 완료로 변경</td><td class="center">허용</td><td class="center ok">허용</td><td class="center">200</td><td></td></tr>
+  <tr><td>R08b</td><td>A</td><td>완료한 계획의 제목 수정 (화면 우회)</td><td class="center">거절</td><td class="center ok">거절</td><td class="center">403</td><td>서비스 규칙</td></tr>
+  <tr><td>R09</td><td>A</td><td>완료 → '다시 진행' (상태만 변경)</td><td class="center">허용</td><td class="center ok">허용</td><td class="center">200</td><td></td></tr>
+  <tr><td>R10</td><td>A</td><td>본인 계획 삭제 (정리)</td><td class="center">허용</td><td class="center ok">허용</td><td class="center">200</td><td></td></tr>
+</table>
+<p><b>R07b와 R08b</b>는 본인이 자기 데이터에 보낸 요청인데도 거절된다. 소유자 확인만이 아니라 서비스 규칙까지 서버가 지킨다는 뜻이다. 완료 잠금은 아래 조건으로 구현했다.</p>
+<pre><code>// firestore.rules: update 조건의 마지막 부분
+&amp;&amp; (
+  resource.data.status != 'done'                       // 완료가 아니면 일반 수정 허용
+  || (
+    request.resource.data.status == 'in_progress'      // 완료 상태라면 '다시 진행'으로 바꾸는 것만 허용하고
+    &amp;&amp; request.resource.data.diff(resource.data).affectedKeys()
+         .hasOnly(['status', 'completedAt', 'updatedAt'])   // 그때 바뀌는 필드도 이 3개뿐이어야 한다
+  )
+)</code></pre>
+
+<h2>4.5 배포 환경 검증 (D00~D06, U01~U06)</h2>
+<p>JCloud 인스턴스(Ubuntu 24.04)에 nginx를 설치하고 빌드 결과를 올렸다. 배포 주소는 <code>http://s.jedutools.io:23043</code>이다(인스턴스의 80번 포트가 외부 23043번으로 연결됨).
+Firebase Authentication의 승인된 도메인에 <code>s.jedutools.io</code>를 추가했다.</p>
+<table>
+  <tr><th>#</th><th>수행 동작</th><th>예상 결과</th><th>실제 결과</th></tr>
+  <tr><td>D00</td><td><code>curl -I</code>로 <code>/</code>와 하위 경로 요청</td><td>둘 다 200</td><td class="ok">둘 다 200 OK (nginx 1.24)</td></tr>
+  <tr><td>D01</td><td>로그아웃 상태로 접속</td><td><code>/login</code>으로 이동</td><td class="ok">주소가 <code>/login</code>으로 바뀜</td></tr>
+  <tr><td>D02</td><td>로그인</td><td>계획 목록 표시</td><td class="ok">로그인 성공, 로컬에서 만든 계획이 그대로 보임</td></tr>
+  <tr><td>D03</td><td>계획 추가</td><td>목록·달성 현황 반영</td><td class="ok">추가됨, 전체 1 → 2</td></tr>
+  <tr><td>D04</td><td>새로고침 (F5)</td><td>404 없이 유지</td><td class="ok">데이터와 로그인 상태 유지</td></tr>
+  <tr><td>D05</td><td>로그아웃</td><td>로그인 화면으로 이동</td><td class="ok">로그인 화면으로 이동</td></tr>
+  <tr><td>D06</td><td>앱에 없는 주소 직접 입력</td><td>앱의 안내 화면</td><td class="ok">nginx 404가 아니라 앱의 "페이지를 찾을 수 없습니다" 표시</td></tr>
+  <tr><td>U01</td><td>(개편 후) 로그아웃 상태로 접속</td><td>로그인 화면</td><td class="ok">2단 로그인 화면 (그림 1)</td></tr>
+  <tr><td>U02</td><td>계획 3개 추가, 1개 완료, 1개 진행 시작</td><td>현황·D-day 반영, 완료 잠금</td><td class="ok">달성률 33%, 상태별 1개씩, 완료 항목 수정 비활성 (그림 2)</td></tr>
+  <tr><td>U03</td><td>같은 제목으로 다시 추가</td><td>거절</td><td class="ok">중복 오류 표시, 목록 3개 유지 (그림 5)</td></tr>
+  <tr><td>U04~U06</td><td>수정, 새로고침, 로그아웃</td><td>반영 · 유지 · 이동</td><td class="ok">모두 예상대로 동작</td></tr>
+</table>
+<div class="two" style="margin-bottom:3.2mm">
+  <figure style="margin:0"><img src="img/U03_ui_duplicate.jpg" alt="U03" /><figcaption>그림 5. U03 — 배포 사이트에서 중복 제목 거절</figcaption></figure>
+  <figure style="margin:0"><img src="img/D06_deploy_unknown_path.jpg" alt="D06" /><figcaption>그림 6. D06 — 없는 주소에서도 앱이 응답 (UI 개편 전 화면)</figcaption></figure>
+</div>
+<p><b>새로고침 대응</b>: 이 앱은 주소를 브라우저에서 처리한다(BrowserRouter). 서버에는 <code>/login</code>이라는 파일이 없으므로, 설정 없이 새로고침하면 nginx가 404를 낸다.
+모든 경로를 <code>index.html</code>로 돌려주도록 설정해 해결했다(<code>deploy/nginx.conf</code>). D00 · D04 · D06이 이 설정의 검증이다.</p>
+<pre><code>location / {
+    try_files $uri $uri/ /index.html;
+}</code></pre>
+<p><b>재배포</b>: <code>npm run deploy</code> 한 줄로 빌드 → rsync 업로드 → 응답 확인(<code>/</code>, <code>/login</code>, 없는 경로가 모두 200인지)을 실행한다(<code>scripts/deploy.sh</code>). SSH 키는 저장소에 넣지 않았다.</p>
+
+<h2>4.6 GitHub Actions</h2>
+<p><code>.github/workflows/ci.yml</code>이 <code>main</code>에 push할 때와 PR을 만들 때마다 <code>npm ci → npm run lint → npm test → npm run build</code>를 실행한다.
+PR 4개와 병합 후 <code>main</code> push 4번, 모두 8회 실행되어 전부 성공했다. 워크플로에는 Firebase 설정값을 넣지 않았다. 테스트가 Firebase에 연결하지 않기 때문이다.</p>
+<figure>
+  <img src="img/T02_github_actions.jpg" alt="GitHub Actions" style="width:74%" />
+  <figcaption>그림 7. GitHub Actions 실행 결과 (첫 PR과 병합 직후 시점의 캡처. 이후 6회도 모두 성공)</figcaption>
+</figure>
+
+<h2>4.7 발견한 문제와 해결</h2>
+<p>화면 검증을 하면서 "동작은 하지만 사용자가 결과를 오해할 수 있는" 문제 3건을 찾았다. 각각 GitHub Issue(#1~#3)로 기록했고, 고친 뒤 다시 확인했다.</p>
+<table>
+  <tr><th>#</th><th>발견 상황</th><th>문제</th><th>원인</th><th>조치</th></tr>
+  <tr><td>I01</td><td>V04 직후 제목을 입력</td><td>제목을 채웠는데 "제목을 입력하세요" 오류가 계속 보임</td><td>오류 메시지를 다음 제출 때까지 지우지 않음</td><td>칸을 고치면 그 칸의 오류를 바로 지움 (<code>PlanForm</code>)</td></tr>
+  <tr><td>I02</td><td>V08 상태 변경 직후</td><td>상태를 바꿨는데 직전의 "계획을 수정했습니다"가 남아 있음 (그림 4에서도 보임)</td><td>상태 변경이 안내 문구를 갱신하지 않음</td><td>"'제목' 상태를 '완료'(으)로 변경했습니다" 안내로 교체</td></tr>
+  <tr><td>I03</td><td>V10 중복 등록 시도</td><td>등록이 거절됐는데 직전의 "계획을 추가했습니다"가 함께 보임. <b>실패가 성공처럼 보일 수 있음</b></td><td>새 작업을 시작할 때 이전 성공 안내를 지우지 않음</td><td>추가 · 수정 · 삭제 · 상태 변경을 시작할 때 이전 안내를 먼저 지움</td></tr>
+</table>
+<figure>
+  <img src="img/issue01_stale_error_before.jpg" alt="I01" style="width:62%" />
+  <figcaption>그림 8. I01 수정 전 — 제목을 입력했는데도 오류 문구가 남아 있다.</figcaption>
+</figure>
+
+<h2>4.8 해결하지 못한 항목</h2>
+<table>
+  <tr><th>항목</th><th>현재 상태</th><th>영향</th><th>개선 방향</th></tr>
+  <tr><td>중복 제목 규칙의 서버 검사</td><td>화면 쪽(<code>PlanService</code>)에서만 검사한다. Security Rules는 다른 문서의 제목을 조회해 비교하지 못한다.</td>
+      <td>본인이 API로 직접 요청하면 자기 목록에 같은 제목을 만들 수 있다. 다른 사용자 데이터에는 영향이 없다.</td>
+      <td>제목을 문서 id로 쓰는 색인 컬렉션을 두거나 Cloud Functions에서 검사</td></tr>
+  <tr><td>마감일 "오늘 이후" 규칙의 서버 검사</td><td>Security Rules는 날짜 형식만 검사한다.</td><td>본인이 API로 직접 요청하면 지난 날짜로 등록할 수 있다.</td><td>Rules에서 <code>request.time</code>과 비교 (시간대 처리 필요)</td></tr>
+  <tr><td>HTTPS 미적용</td><td>배포 주소가 <code>http://</code>이다. 브라우저에 "주의 요함"이 표시된다.</td><td>로그인 요청 자체는 Firebase 서버로 HTTPS로 가지만, 페이지는 암호화되지 않은 채 전달된다.</td><td>도메인과 인증서를 받아 nginx에 TLS 설정</td></tr>
+  <tr><td>화면 검증의 자동화</td><td>V · D · U 항목은 사람이 직접 조작해 확인했다.</td><td>화면을 고칠 때마다 다시 손으로 확인해야 한다.</td><td>Playwright 등으로 주요 흐름 자동화</td></tr>
+  <tr><td>빌드 결과 크기</td><td>JS 파일 약 862KB(gzip 264KB). 빌드 시 크기 경고가 나온다.</td><td>첫 접속이 다소 느릴 수 있다. 동작에는 영향이 없다.</td><td>화면 단위로 코드 나누기</td></tr>
+  <tr><td>계정 기능</td><td>비밀번호 재설정, 이메일 인증이 없다.</td><td>비밀번호를 잊으면 복구할 수 없다.</td><td>Firebase Auth의 재설정 메일 기능 연결</td></tr>
+</table>
+
+<!-- ============ 5. 개발 과정·기여 ============ -->
+<h1>5. 개발 과정·기여</h1>
+
+<h2>5.1 진행 순서</h2>
+<table>
+  <tr><th>단계</th><th>시점</th><th>내용</th><th>결과물</th></tr>
+  <tr><td class="nowrap">1. 준비</td><td class="nowrap">12/14</td><td>안내문 요구사항 정리, 주제 결정(학습 계획 관리), Vite 프로젝트 생성</td><td>초기 커밋</td></tr>
+  <tr><td class="nowrap">2. 설계 · 구현</td><td class="nowrap">12/14~15</td><td>Firebase 프로젝트 · Auth · Firestore 설정. 도메인 → 데이터 → 서비스 → 화면 순서로 구현, 단위 테스트 작성</td><td>PR #4</td></tr>
+  <tr><td class="nowrap">3. 화면 검증</td><td class="nowrap">12/15 새벽</td><td>V01~V14 수행. 문제 3건 발견 → 수정 → 재확인 (Issue #1~#3으로 기록)</td><td>PR #4에 포함</td></tr>
+  <tr><td class="nowrap">4. 권한 검증</td><td class="nowrap">12/15</td><td>게시한 Security Rules를 직접 요청으로 검증하는 스크립트 작성 · 실행 (15/15)</td><td>PR #5</td></tr>
+  <tr><td class="nowrap">5. 배포</td><td class="nowrap">12/15 오후</td><td>JCloud 인스턴스 생성, nginx 설치 · 설정, 업로드, 승인 도메인 추가, D00~D06 확인</td><td>PR #7</td></tr>
+  <tr><td class="nowrap">6. UI 개편</td><td class="nowrap">12/15 저녁</td><td>기능 검증을 마친 뒤 화면 개선, 배포 스크립트 작성, 재배포, U01~U06 재확인</td><td>PR #7</td></tr>
+  <tr><td class="nowrap">7. 문서</td><td class="nowrap">12/15 저녁</td><td>README, 보고서 작성</td><td>PR #9 (README)</td></tr>
+</table>
+<p>기능이 제대로 동작하는지를 먼저 확인하고, 화면 꾸미기는 마지막에 했다. 화면을 바꾸다 기능이 깨지는 일을 피하고, 깨지더라도 원인을 바로 좁힐 수 있게 하기 위해서다.
+핵심 기능(2단계)은 로컬에서 먼저 완성하고 확인한 다음, 계층별로 나누어 커밋했다. 그래서 2단계 커밋들의 시각이 서로 가깝다.</p>
+
+<h2>5.2 GitHub 작업 기록</h2>
+<p>모든 변경은 <b>Issue → 브랜치 → 커밋 → PR → Actions 통과 → 병합</b> 순서를 따랐다. <code>main</code>에 직접 커밋한 것은 프로젝트 초기화 1건뿐이다.</p>
+<table>
+  <tr><th>Issue</th><th>브랜치</th><th>PR</th><th>내용</th></tr>
+  <tr><td>#1, #2, #3 (버그)</td><td><code>feat/core-structure</code></td><td>#4</td><td>핵심 기능 구현(인증, CRUD, 서비스 규칙, Security Rules, CI)과 화면 검증 중 찾은 문제 3건 수정</td></tr>
+  <tr><td>-</td><td><code>test/rules-verification</code></td><td>#5</td><td>권한 검증 스크립트와 결과</td></tr>
+  <tr><td>#6</td><td><code>feat/ui-redesign</code></td><td>#7</td><td>배포 검증 기록, D-day 함수와 테스트, UI 개편, 배포 스크립트, 재확인 기록</td></tr>
+  <tr><td>#8</td><td><code>docs/readme</code></td><td>#9</td><td>README 작성</td></tr>
+</table>
+<p class="small muted">보고서 작성 시점 기준: Issue 5개(모두 닫힘), PR 4개(모두 병합), 커밋 20개(병합 커밋 4개 포함), Actions 8회(모두 성공).
+커밋 메시지는 <code>feat:</code> <code>test:</code> <code>docs:</code> <code>style:</code> <code>chore:</code>로 종류를 구분했다.</p>
+
+<h2>5.3 기여</h2>
+<p>개인 과제로, 주제 선정부터 배포 · 제출까지 혼자 진행했다. AI 도구를 사용한 부분은 5.4에 구분해 적었다.</p>
+
+<h2 style="break-before:page;margin-top:0">5.4 AI 사용 내역</h2>
+<p>이 프로젝트는 AI 코딩 도구 <b>Claude Code</b>(Anthropic)를 사용해 진행했다. 사용 범위가 넓으므로 무엇을 AI가 했고 무엇을 직접 했는지 작업별로 나누어 적는다.</p>
+<table>
+  <tr><th>작업</th><th>AI가 한 일</th><th>직접 한 일</th></tr>
+  <tr><td class="nowrap">요구사항 · 주제</td><td>과제 안내문을 정리하고 해야 할 일 목록을 제시</td><td>주제(학습 계획 관리) 결정. "디자인보다 정확한 동작이 우선"이라는 진행 방향 결정</td></tr>
+  <tr><td class="nowrap">설계 · 구현</td><td>계층 구조, 서비스 규칙, 패턴 적용 방안을 제안. 소스 코드와 단위 테스트 작성</td><td>제안을 검토해 채택. 로컬에서 실행해 동작 확인</td></tr>
+  <tr><td class="nowrap">Firebase</td><td>설정 절차 안내, Security Rules 작성</td><td>콘솔에서 프로젝트 · 웹 앱 · Authentication · Firestore 생성, 규칙 게시, 승인 도메인 추가</td></tr>
+  <tr><td class="nowrap">화면 검증</td><td>검증 항목표 작성, 캡처 정리와 기록, 발견된 문제(I01~I03)의 원인 분석과 코드 수정</td><td>V01~V14를 브라우저에서 직접 수행하고 캡처. 수정 후 재확인. 테스트 계정 생성</td></tr>
+  <tr><td class="nowrap">권한 검증</td><td>직접 요청 검증 스크립트 작성과 실행, 결과 정리</td><td>검증에 쓸 계정 A · B 준비, 결과 확인</td></tr>
+  <tr><td class="nowrap">배포</td><td>배포 절차와 명령어 안내, nginx 설정, 배포 스크립트 작성</td><td>JCloud 인스턴스 생성, SSH 접속, nginx 설치 · 설정, 업로드, 재배포 실행, 배포 사이트 확인(D · U 항목)</td></tr>
+  <tr><td class="nowrap">UI 개편</td><td>시안 작성, CSS와 화면 컴포넌트 수정</td><td>개편 여부와 범위 결정, 시안 검토 · 승인, 배포 화면 확인</td></tr>
+  <tr><td class="nowrap">GitHub</td><td>브랜치 이름, 커밋 메시지, Issue · PR 문안 초안</td><td>저장소 생성, Issue 등록, 브랜치 · 커밋 · 푸시, PR 생성, Actions 확인, 병합을 모두 직접 수행</td></tr>
+  <tr><td class="nowrap">문서</td><td>README, 검증 기록, 이 보고서의 초안 작성</td><td>내용 검토와 확인</td></tr>
+</table>
+<p><b>AI가 만든 결과를 확인한 방법</b> — AI가 작성한 코드를 그대로 믿지 않고 네 가지로 확인했다.</p>
+<ol>
+  <li><b>자동 테스트 35개</b>: 서비스 규칙과 경계값을 코드로 확인한다. GitHub Actions가 PR마다 다시 실행한다.</li>
+  <li><b>직접 조작</b>: 로컬과 배포 사이트에서 정상 · 거절 경우를 손으로 수행했다(V · D · U 항목). I01~I03은 이 과정에서 발견했다.</li>
+  <li><b>권한 직접 요청</b>: 화면을 우회한 요청 15건으로 서버 규칙을 확인했다.</li>
+  <li><b>배포 응답 확인</b>: 배포할 때마다 스크립트가 주요 경로의 응답을 검사한다.</li>
+</ol>
+<p><b>유의한 점</b> — Firebase 설정값(<code>.env.local</code>), 테스트 계정의 비밀번호, 서버 SSH 키는 저장소에 올리지 않았다. 권한 검증 스크립트와 배포 스크립트는 이 값들을 환경변수와 로컬 파일에서만 읽는다.</p>
+
+</body>
+</html>

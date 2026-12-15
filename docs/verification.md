@@ -72,7 +72,12 @@ V01~V14, D00~D06은 UI 개편 **전에** 수행했다. 이후 변경은 화면 �
 
 ## 3. 자동화 테스트
 
-`npm test` 결과 (vitest): 실행 결과 캡처 → `docs/screenshots/T01_vitest.png`
+`npm test` 결과 (vitest, 2026-12-15 실행): 테스트 파일 6개, 테스트 35개 모두 통과.
+
+```
+ Test Files  6 passed (6)
+      Tests  35 passed (35)
+```
 
 ## 3-1. GitHub Actions
 
