@@ -22,6 +22,20 @@
 | V13 | 데이터 유지 | 계획 존재 | 로그아웃 → 재로그인 | 데이터 유지 | 로그아웃 후 a@test.com 재로그인 시 기존 계획 유지 (사용자 확인) | - | L |
 | V14 | 비로그인 화면 | 로그아웃 | 주소창에 `/` 입력 | `/login` 으로 이동 | 로그인 화면으로 이동, 목록 화면 접근 불가 (사용자 확인) | - | L |
 
+## 1-1. 배포(JCloud) 동작 검증
+
+배포 주소: http://s.jedutools.io:23043 (JCloud 인스턴스 내부 80 → 외부 23043, nginx 1.24 + SPA fallback `try_files $uri $uri/ /index.html`)
+
+| # | 구분 | 준비 상태 | 수행 동작 | 예상 결과 | 실제 결과 | 캡처 | 환경 |
+|---|---|---|---|---|---|---|---|
+| D00 | 서버 응답 | dist 업로드, nginx reload | `curl -I` 로 `/` 와 하위 경로 요청 | 둘 다 200 (index.html) | 두 요청 모두 `HTTP/1.1 200 OK` (nginx/1.24.0) | - | D |
+| D01 | 비로그인 접근 | 로그아웃 | 배포 주소 `/` 접속 | `/login` 으로 이동 | 주소가 `/login` 으로 바뀌고 로그인 화면 표시 | D01_deploy_redirect_login.png | D |
+| D02 | 로그인 | Firebase 승인 도메인에 s.jedutools.io 추가 | a@test.com 로그인 | 계획 목록 표시 | 로그인 성공, 헤더에 a@test.com, 기존 계획(로컬에서 만든 데이터) 표시 | D02_deploy_login_list.png | D |
+| D03 | 등록 | 로그인 | '배포 확인용'(마감 2026-12-16) 추가 | 목록·달성 현황 반영 | 목록에 '배포 확인용'(할 일) 추가, 전체 1 → 2, 할 일 1 | D03_04_deploy_create_refresh.png | D |
+| D04 | 새로고침 | 계획 존재 | F5 | 404 없이 데이터·로그인 유지 | 새로고침 후에도 두 계획과 로그인 상태 유지 | D03_04_deploy_create_refresh.png | D |
+| D05 | 로그아웃 | 로그인 | 로그아웃 클릭 | 로그인 화면으로 이동 | 로그인 화면으로 이동 (사용자 확인) | - | D |
+| D06 | 없는 주소 | - | 앱에 없는 경로(`/plans`) 직접 입력 | nginx 404가 아닌 앱의 안내 화면 | 앱의 "페이지를 찾을 수 없습니다" 화면 표시 → 서버가 모든 경로에 index.html 을 내려줌 | D06_deploy_unknown_path.png | D |
+
 ## 2. 권한(Security Rules) 검증
 
 화면을 거치지 않고 Firestore REST API로 직접 요청을 보내 검증 (`npm run verify:rules`, `scripts/verify-rules.mjs`).
